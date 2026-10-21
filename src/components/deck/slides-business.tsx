@@ -1,0 +1,347 @@
+import {
+  ArrowLeft,
+  Building2,
+  CircleCheck,
+  Clock,
+  Globe2,
+  Handshake,
+  Hospital,
+  Rocket,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { Kicker, Placeholder, SlideLayout, Source } from "./SlideLayout";
+import familyApp from "@/assets/family-app.jpg";
+import callCenter from "@/assets/call-center.jpg";
+
+/* 09 — Two customers */
+export function CustomersSlide() {
+  const cards = [
+    {
+      img: familyApp,
+      alt: "בת בודקת את אפליקציית הניטור",
+      tag: "B2C",
+      icon: <Users size={30} />,
+      title: "בני המשפחה — הילדים המטפלים",
+      points: ["רכישת חומרה חד-פעמית + מנוי חודשי נמוך", "אפליקציית ניטור וחירום 24/7", "שקט נפשי מלא — גם מרחוק"],
+    },
+    {
+      img: callCenter,
+      alt: "מוקד חירום",
+      tag: "B2B2C",
+      icon: <Building2 size={30} />,
+      title: "קופות החולים וגופי הבריאות",
+      points: ["פחות ימי אשפוז וסיבוכי שכיבה ממושכת", "זמן תגובה של דקות ספורות", "מניעת אשפוזים חוזרים — והצלת חיים"],
+    },
+  ];
+  return (
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי">
+      <div className="absolute inset-x-[110px] top-[160px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>מי משלם — ולמה</Kicker>
+        </div>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          שני לקוחות. ערך אחד: <span className="text-signal-gradient">זמן תגובה.</span>
+        </h2>
+        <div className="mt-12 grid grid-cols-2 gap-10">
+          {cards.map((c, i) => (
+            <div key={c.tag} className="surface-card rise overflow-hidden rounded-[32px]" style={{ ["--d" as string]: 2 + i }}>
+              <div className="relative h-[230px] overflow-hidden">
+                <img src={c.img} alt={c.alt} className="h-full w-full object-cover" />
+                <div className="fade-up absolute inset-0" />
+                <span className="slide-badge bg-signal-gradient absolute start-8 top-7 rounded-full px-5 py-2 font-bold text-primary-foreground">
+                  {c.tag}
+                </span>
+              </div>
+              <div className="px-10 pb-10 pt-4">
+                <div className="flex items-center gap-4">
+                  <span className="text-signal">{c.icon}</span>
+                  <h3 className="slide-card-title">{c.title}</h3>
+                </div>
+                <ul className="mt-6 space-y-4">
+                  {c.points.map((p) => (
+                    <li key={p} className="slide-body flex items-start gap-4 text-foreground/85">
+                      <CircleCheck size={30} className="mt-1 shrink-0 text-safe" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+}
+
+/* 10 — Revenue model */
+export function RevenueSlide() {
+  const streams = [
+    { n: "01", title: "מכירת חומרה", kind: "חד-פעמית", text: "השעון עצמו — נרכש על ידי המשפחה או הגוף המממן.", price: "מחיר ליחידה — להשלים" },
+    { n: "02", title: "מנוי חודשי", kind: "הכנסה חוזרת", text: "חיבור eSIM, אפליקציית ניטור ומוקד חירום 24/7.", price: "₪ לחודש — להשלים" },
+    { n: "03", title: "חוזים מוסדיים", kind: "B2B2C", text: "קופות חולים וגופי בריאות מממנים למבוטחים בסיכון.", price: "מחיר למבוטח — להשלים" },
+  ];
+  const unit = ["עלות ייצור ליחידה", "מרווח גולמי", "LTV ללקוח", "עלות גיוס לקוח (CAC)"];
+  return (
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="flip">
+      <div className="absolute inset-x-[110px] top-[160px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>המודל העסקי</Kicker>
+        </div>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          חומרה פעם אחת. <span className="text-signal-gradient">ערך כל חודש.</span>
+        </h2>
+        <div className="mt-12 grid grid-cols-3 gap-8">
+          {streams.map((s, i) => (
+            <div key={s.n} className="surface-card rise flex min-h-[380px] flex-col rounded-[32px] p-10" style={{ ["--d" as string]: 2 + i }}>
+              <div className="flex items-center justify-between">
+                <span className="slide-stat-md text-signal/90">{s.n}</span>
+                <span className="slide-badge surface-safe rounded-full px-5 py-2 font-semibold text-safe">{s.kind}</span>
+              </div>
+              <h3 className="slide-card-title mt-8">{s.title}</h3>
+              <p className="slide-body mt-4 text-foreground/75">{s.text}</p>
+              <div className="slide-caption mt-auto pt-6">
+                <Placeholder>{s.price}</Placeholder>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="surface-card rise mt-8 flex items-center gap-8 rounded-full px-10 py-5" style={{ ["--d" as string]: 6 }}>
+          <span className="slide-caption shrink-0 font-semibold text-muted-foreground">כלכלת יחידה:</span>
+          <div className="slide-chrome flex flex-wrap gap-4">
+            {unit.map((u) => (
+              <Placeholder key={u}>{u}</Placeholder>
+            ))}
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+}
+
+/* 11 — Value for health funds */
+export function HealthFundsSlide() {
+  const today = ["נפילה", "שעות עד שמישהו מגיע", "אשפוז ממושך וסיבוכים"];
+  const withUs = ["נפילה", "זיהוי וקריאה אוטומטיים", "מענה תוך דקות"];
+  const Row = ({ label, items, good }: { label: string; items: string[]; good?: boolean }) => (
+    <div>
+      <p className={good ? "slide-kicker text-safe" : "slide-kicker text-muted-foreground"}>{label}</p>
+      <div className="mt-5 flex items-center gap-4">
+        {items.map((it, i) => (
+          <div key={it} className="flex items-center gap-4">
+            <span
+              className={
+                good
+                  ? "slide-caption surface-safe whitespace-nowrap rounded-2xl px-6 py-4 font-semibold"
+                  : "slide-caption surface-signal whitespace-nowrap rounded-2xl px-6 py-4"
+              }
+            >
+              {it}
+            </span>
+            {i < items.length - 1 && <ArrowLeft size={28} className={good ? "text-safe" : "text-signal/70"} />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי">
+      <div className="absolute inset-y-0 end-0 w-[680px] overflow-hidden">
+        <img src={callCenter} alt="מוקד חירום 24/7" className="reveal-zoom h-full w-full object-cover object-[30%_center]" />
+        <div className="fade-start absolute inset-0" />
+      </div>
+      <div className="absolute start-[110px] top-[170px] z-10 w-[1140px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>הערך לקופות החולים</Kicker>
+        </div>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          כל שעה על הרצפה <span className="text-signal-gradient">עולה ביוקר.</span>
+        </h2>
+        <p className="slide-body-lg rise mt-6 max-w-[1000px] text-foreground/80" style={{ ["--d" as string]: 2 }}>
+          הקופות מפסידות מיליוני שקלים בשנה על ימי אשפוז וסיבוכים של שכיבה ממושכת אחרי נפילה.
+        </p>
+        <div className="rise mt-12 space-y-10" style={{ ["--d" as string]: 3 }}>
+          <Row label="היום" items={today} />
+          <Row label="עם שומר" items={withUs} good />
+        </div>
+        <div className="rise mt-12 grid grid-cols-3 gap-6" style={{ ["--d" as string]: 5 }}>
+          {[
+            { icon: <Clock size={30} />, t: "זמן תגובה של דקות" },
+            { icon: <Hospital size={30} />, t: "פחות אשפוזים חוזרים" },
+            { icon: <ShieldCheck size={30} />, t: "מצילים חיים" },
+          ].map((x) => (
+            <div key={x.t} className="surface-card flex items-center gap-4 rounded-2xl px-6 py-5">
+              <span className="text-safe">{x.icon}</span>
+              <span className="slide-caption font-semibold">{x.t}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+}
+
+/* 12 — Market */
+export function MarketSlide() {
+  const growth = [
+    { y: "2022", v: 1.202 },
+    { y: "2023", v: 1.252 },
+    { y: "2024", v: 1.286 },
+  ];
+  const max = 1.3;
+  return (
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="flip">
+      <div className="absolute start-[110px] top-[170px] w-[860px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>גודל השוק</Kicker>
+        </div>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          שוק שגדל <span className="text-signal-gradient">כל שנה.</span>
+        </h2>
+        <p className="slide-body-lg rise mt-6 text-foreground/80" style={{ ["--d" as string]: 2 }}>
+          אוכלוסיית בני 65+ בישראל, במיליונים:
+        </p>
+        <div className="rise mt-10 flex h-[330px] items-end gap-10" style={{ ["--d" as string]: 3 }}>
+          {growth.map((g, i) => (
+            <div key={g.y} className="flex flex-1 flex-col items-center gap-4">
+              <span className="slide-card-title tabular-nums">{g.v.toFixed(3)}</span>
+              <div
+                className={i === growth.length - 1 ? "bg-signal-gradient glow-signal w-full rounded-t-2xl" : "w-full rounded-t-2xl bg-secondary"}
+                style={{ height: `${((g.v - 0.9) / (max - 0.9)) * 230}px` }}
+              />
+              <span className="slide-caption text-muted-foreground">{g.y}</span>
+            </div>
+          ))}
+        </div>
+        <div className="surface-card rise mt-10 flex items-center gap-5 rounded-3xl px-8 py-5" style={{ ["--d" as string]: 4 }}>
+          <Globe2 size={34} className="shrink-0 text-safe" />
+          <p className="slide-caption">
+            <span className="font-bold text-safe">37.3 מיליון</span> נפילות בשנה בעולם מחייבות טיפול רפואי (WHO)
+          </p>
+        </div>
+      </div>
+
+      <div className="absolute end-[130px] top-[190px] h-[720px] w-[720px]">
+        <div className="rise absolute inset-0 flex items-start justify-center rounded-full border border-border bg-secondary/40 pt-[60px]" style={{ ["--d" as string]: 2 }}>
+          <div className="text-center">
+            <p className="slide-stat-md">1.286M</p>
+            <p className="slide-caption text-muted-foreground">בני 65+ בישראל</p>
+          </div>
+        </div>
+        <div className="rise absolute inset-[150px] flex items-start justify-center rounded-full border border-signal/30 bg-signal-soft pt-[56px]" style={{ ["--d" as string]: 3 }}>
+          <div className="text-center">
+            <p className="slide-card-title text-[52px]">~580K</p>
+            <p className="slide-caption text-muted-foreground">בני 75 ומעלה</p>
+          </div>
+        </div>
+        <div className="bg-signal-gradient glow-signal rise absolute inset-[270px] flex items-center justify-center rounded-full text-primary-foreground" style={{ ["--d" as string]: 4 }}>
+          <div className="text-center">
+            <p className="slide-card-title text-[48px]">280K</p>
+            <p className="slide-footer font-semibold">גרים לבד</p>
+          </div>
+        </div>
+        <p className="slide-footer absolute -bottom-14 inset-x-0 text-center text-muted-foreground">
+          עיגול פנימי: שוק היעד הראשוני
+        </p>
+      </div>
+      <div className="absolute bottom-[100px] start-[110px]">
+        <Source>הלמ״ס, חודש האזרח הוותיק 2023–2025; WHO Falls fact sheet. ~580K מחושב מ-45% בני 75+.</Source>
+      </div>
+    </SlideLayout>
+  );
+}
+
+/* 13 — Go to market */
+export function RoadmapSlide() {
+  const phases: { icon: ReactNode; title: string; text: string; tag: string }[] = [
+    { icon: <Hospital size={36} />, title: "פיילוט קליני", text: "פיילוט עם קופת חולים מובילה למדידת זמני תגובה וחיסכון באשפוזים.", tag: "שלב 1" },
+    { icon: <Users size={36} />, title: "השקה למשפחות", text: "מכירה ישירה לילדים המטפלים — אונליין ובשיתופי פעולה.", tag: "שלב 2" },
+    { icon: <Handshake size={36} />, title: "חוזים מוסדיים", text: "הרחבה לקופות, לדיור מוגן ולגופי רווחה ובריאות.", tag: "שלב 3" },
+    { icon: <Rocket size={36} />, title: "התרחבות בינלאומית", text: "יציאה לשווקים עם אוכלוסייה מזדקנת.", tag: "שלב 4" },
+  ];
+  return (
+    <SlideLayout section="פרק 05 · אסטרטגיה">
+      <div className="absolute inset-x-[110px] top-[170px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>מפת דרכים</Kicker>
+        </div>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          מהוכחת ערך — <span className="text-signal-gradient">לסטנדרט לאומי.</span>
+        </h2>
+        <div className="relative mt-20">
+          <div className="absolute inset-x-0 top-[40px] h-[3px] rounded-full bg-gradient-to-l from-signal to-safe opacity-50" />
+          <div className="grid grid-cols-4 gap-8">
+            {phases.map((p, i) => (
+              <div key={p.title} className="rise" style={{ ["--d" as string]: 2 + i }}>
+                <span className="relative z-10 flex h-[82px] w-[82px] items-center justify-center rounded-full border-2 border-signal/60 bg-ink text-signal">
+                  {p.icon}
+                </span>
+                <div className="surface-card mt-8 min-h-[330px] rounded-3xl p-8">
+                  <p className="slide-kicker text-signal">{p.tag}</p>
+                  <h3 className="slide-card-title mt-4">{p.title}</h3>
+                  <p className="slide-body mt-4 text-foreground/75">{p.text}</p>
+                  <div className="slide-chrome mt-5">
+                    <Placeholder>יעד זמן — להשלים</Placeholder>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+}
+
+/* 14 — The ask */
+export function AskSlide() {
+  const funds = [
+    "פיתוח מוצר וייצור סדרה ראשונה",
+    "תקינה ואישורים רגולטוריים",
+    "פיילוטים עם קופות חולים",
+    "שיווק, מכירות והקמת מוקד 24/7",
+  ];
+  return (
+    <SlideLayout section="פרק 05 · ההשקעה" bg="flip">
+      <div className="absolute start-[110px] top-[180px] w-[820px]">
+        <div className="rise" style={{ ["--d" as string]: 0 }}>
+          <Kicker>ההזדמנות</Kicker>
+        </div>
+        <h2 className="slide-title-lg rise mt-8" style={{ ["--d" as string]: 1 }}>
+          להיות שם
+          <br />
+          <span className="text-signal-gradient">ברגע שהכי חשוב.</span>
+        </h2>
+        <p className="slide-body-lg rise mt-10 text-foreground/80" style={{ ["--d" as string]: 2 }}>
+          אנחנו מגייסים כדי להביא את שומר לפרק כף היד של כל אדם מבוגר שגר לבד.
+        </p>
+        <div className="surface-card glow-signal rise mt-12 inline-flex flex-col rounded-[32px] px-12 py-10" style={{ ["--d" as string]: 3 }}>
+          <span className="slide-kicker text-muted-foreground">סבב גיוס</span>
+          <span className="slide-subtitle mt-4 font-bold">
+            <Placeholder>סכום הגיוס — להשלים</Placeholder>
+          </span>
+        </div>
+      </div>
+      <div className="absolute end-[110px] top-[200px] w-[760px]">
+        <p className="slide-kicker rise text-safe" style={{ ["--d" as string]: 2 }}>שימוש בכספים</p>
+        <div className="mt-8 space-y-6">
+          {funds.map((f, i) => (
+            <div key={f} className="surface-card rise rounded-3xl px-9 py-7" style={{ ["--d" as string]: 3 + i }}>
+              <div className="flex items-center justify-between gap-6">
+                <span className="slide-body font-medium">{f}</span>
+                <span className="slide-chrome">
+                  <Placeholder>% — להשלים</Placeholder>
+                </span>
+              </div>
+              <div className="mt-5 h-[8px] overflow-hidden rounded-full bg-muted">
+                <div className="bg-signal-gradient h-full rounded-full" style={{ width: `${70 - i * 12}%`, opacity: 0.35 }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+}
