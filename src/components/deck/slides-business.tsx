@@ -121,11 +121,8 @@ export function RevenueSlide() {
   );
 }
 
-/* 11 — Value for health funds */
-export function HealthFundsSlide() {
-  const today = ["נפילה", "שעות עד שמישהו מגיע", "אשפוז ממושך וסיבוכים"];
-  const withUs = ["נפילה", "זיהוי וקריאה אוטומטיים", "מענה תוך דקות"];
-  const Row = ({ label, items, good }: { label: string; items: string[]; good?: boolean }) => (
+function Row({ label, items, good }: { label: string; items: string[]; good?: boolean }) {
+  return (
     <div>
       <p className={good ? "slide-kicker text-safe" : "slide-kicker text-muted-foreground"}>{label}</p>
       <div className="mt-5 flex items-center gap-4">
@@ -146,6 +143,12 @@ export function HealthFundsSlide() {
       </div>
     </div>
   );
+}
+
+/* 11 — Value for health funds */
+export function HealthFundsSlide() {
+  const today = ["נפילה", "שעות עד שמישהו מגיע", "אשפוז ממושך וסיבוכים"];
+  const withUs = ["נפילה", "זיהוי וקריאה אוטומטיים", "מענה תוך דקות"];
   return (
     <SlideLayout section="פרק 04 · שוק ומודל עסקי">
       <div className="absolute inset-y-0 end-0 w-[680px] overflow-hidden">
