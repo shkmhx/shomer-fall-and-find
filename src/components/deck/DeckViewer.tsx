@@ -82,12 +82,12 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
       className={cn("fixed inset-0 bg-stage", isFs && idle && "cursor-none")}
       onMouseMove={poke}
       onTouchStart={(e) => {
-        touchX.current = e.touches[0].clientX;
+        touchX.current = e.touches[0]?.clientX ?? null;
         poke();
       }}
       onTouchEnd={(e) => {
         if (touchX.current == null) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
+        const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
         touchX.current = null;
         if (Math.abs(dx) < 50) return;
         if (dx < 0) next();
