@@ -34,8 +34,8 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
   }, []);
 
   useEffect(() => {
-    document.title = `${index + 1}/${total} — ${slides[index].title}`;
-  }, [index, total]);
+    document.title = `${index + 1}/${total} — ${current.title}`;
+  }, [index, total, current.title]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -74,7 +74,7 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
     };
   }, [poke]);
 
-  const { Component } = slides[index];
+  const { Component } = current;
 
   return (
     <div
