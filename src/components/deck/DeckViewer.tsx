@@ -5,8 +5,10 @@ import { ScaledSlide } from "./ScaledSlide";
 import { SlideMetaContext } from "./SlideLayout";
 import { slides } from "./registry";
 
-export function DeckViewer({ index, onChange }: { index: number; onChange: (i: number) => void }) {
+export function DeckViewer({ index: rawIndex, onChange }: { index: number; onChange: (i: number) => void }) {
   const total = slides.length;
+  const index = Math.max(0, Math.min(total - 1, rawIndex));
+  const current = slides[index]!;
   const [grid, setGrid] = useState(false);
   const [isFs, setIsFs] = useState(false);
   const [idle, setIdle] = useState(false);

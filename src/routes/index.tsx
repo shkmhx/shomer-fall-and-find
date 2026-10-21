@@ -7,7 +7,7 @@ type Search = { slide?: number };
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): Search => {
-    const n = Number(s.slide);
+    const n = Number(s["slide"]);
     return Number.isFinite(n) && n >= 1 ? { slide: Math.min(Math.floor(n), slides.length) } : {};
   },
   head: () => ({
