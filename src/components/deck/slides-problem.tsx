@@ -41,9 +41,10 @@ export function CoverSlide() {
           שומר<span className="text-signal">.</span>
         </h1>
         <p className="slide-subtitle rise mt-8 text-foreground/90" style={{ ["--d" as string]: 3 }}>
-          שעון המצוקה החכם שמזהה נפילה
+          שעון המצוקה החכם
           <br />
-          ומזעיק עזרה —{" "}
+          שמזהה נפילה ומזעיק עזרה —
+          <br />
           <span className="text-signal-gradient font-medium">גם כשאי אפשר לבקש אותה.</span>
         </p>
         <div className="rise mt-14 flex gap-4" style={{ ["--d" as string]: 4 }}>

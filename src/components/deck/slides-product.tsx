@@ -40,7 +40,7 @@ export function RevealSlide() {
     { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "בלי טעינה יומית" },
   ];
   const right: { icon: ReactNode; title: string; text: string }[] = [
-    { icon: <Activity size={32} />, title: "חיישני תנועה מתקדמים", text: "מזהים החלקה, נפילה ואובדן תנועה" },
+    { icon: <Activity size={32} />, title: "חיישנים מתקדמים", text: "מזהים החלקה, נפילה ואובדן תנועה" },
     { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
     { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
