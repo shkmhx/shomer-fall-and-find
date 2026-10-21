@@ -37,7 +37,7 @@ export function SlideLayout({
       className={cn(
         "slide-content grain",
         bg === "flip" && "bg-ink-flip",
-        bg === "none" && "bg-ink-deep",
+        bg === "none" && "slide-bg-solid",
         className,
       )}
     >

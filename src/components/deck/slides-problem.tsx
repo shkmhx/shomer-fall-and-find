@@ -21,7 +21,7 @@ import sceneNight from "@/assets/scene-night.jpg";
 /* 01 — Cover */
 export function CoverSlide() {
   return (
-    <SlideLayout chrome={false}>
+    <SlideLayout chrome={false} bg="none">
       <div className="absolute inset-y-0 end-0 w-[1180px] overflow-hidden">
         <img src={watchHero} alt="שעון המצוקה החכם שומר" className="reveal-zoom h-full w-full object-cover" />
         <div className="fade-start absolute inset-0" />
@@ -41,8 +41,9 @@ export function CoverSlide() {
           שומר<span className="text-signal">.</span>
         </h1>
         <p className="slide-subtitle rise mt-8 text-foreground/90" style={{ ["--d" as string]: 3 }}>
-          שעון המצוקה החכם שמזהה נפילה ומזעיק עזרה —
+          שעון המצוקה החכם שמזהה נפילה
           <br />
+          ומזעיק עזרה —{" "}
           <span className="text-signal-gradient font-medium">גם כשאי אפשר לבקש אותה.</span>
         </p>
         <div className="rise mt-14 flex gap-4" style={{ ["--d" as string]: 4 }}>
@@ -68,7 +69,7 @@ export function PictureSlide() {
     { value: "280", unit: "אלף", label: "גרים לבד בבית" },
   ];
   return (
-    <SlideLayout section="פרק 01 · הבעיה">
+    <SlideLayout section="פרק 01 · הבעיה" bg="none">
       <div className="absolute inset-y-0 end-0 w-[820px] overflow-hidden">
         <img src={seniorWoman} alt="אישה מבוגרת בביתה" className="reveal-zoom h-full w-full object-cover object-[60%_center]" />
         <div className="fade-start absolute inset-0" />
@@ -126,7 +127,7 @@ export function MomentsSlide() {
     },
   ];
   return (
-    <SlideLayout section="פרק 01 · הבעיה">
+    <SlideLayout section="פרק 01 · הבעיה" bg="none">
       <div className="absolute bottom-0 end-0 top-0 w-[600px] overflow-hidden">
         <img src={sceneBathroom} alt="חדר רחצה חשוך עם רצפה רטובה" className="reveal-zoom h-full w-full object-cover" />
         <div className="fade-up absolute inset-0" />

@@ -44,10 +44,10 @@ export function CustomersSlide() {
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
           שני לקוחות. ערך אחד: <span className="text-signal-gradient">זמן תגובה.</span>
         </h2>
-        <div className="mt-12 grid grid-cols-2 gap-10">
+        <div className="mt-14 grid grid-cols-2 gap-10">
           {cards.map((c, i) => (
             <div key={c.tag} className="surface-card rise overflow-hidden rounded-[32px]" style={{ ["--d" as string]: 2 + i }}>
-              <div className="relative h-[230px] overflow-hidden">
+              <div className="relative h-[310px] overflow-hidden">
                 <img src={c.img} alt={c.alt} className="h-full w-full object-cover" />
                 <div className="fade-up absolute inset-0" />
                 <span className="slide-badge bg-signal-gradient absolute start-8 top-7 rounded-full px-5 py-2 font-bold text-primary-foreground">
@@ -93,9 +93,9 @@ export function RevenueSlide() {
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
           חומרה פעם אחת. <span className="text-signal-gradient">ערך כל חודש.</span>
         </h2>
-        <div className="mt-12 grid grid-cols-3 gap-8">
+        <div className="mt-14 grid grid-cols-3 gap-8">
           {streams.map((s, i) => (
-            <div key={s.n} className="surface-card rise flex min-h-[380px] flex-col rounded-[32px] p-10" style={{ ["--d" as string]: 2 + i }}>
+            <div key={s.n} className="surface-card rise flex min-h-[450px] flex-col rounded-[32px] p-10" style={{ ["--d" as string]: 2 + i }}>
               <div className="flex items-center justify-between">
                 <span className="slide-stat-md text-signal/90">{s.n}</span>
                 <span className="slide-badge surface-safe rounded-full px-5 py-2 font-semibold text-safe">{s.kind}</span>
@@ -108,7 +108,7 @@ export function RevenueSlide() {
             </div>
           ))}
         </div>
-        <div className="surface-card rise mt-8 flex items-center gap-8 rounded-full px-10 py-5" style={{ ["--d" as string]: 6 }}>
+        <div className="surface-card rise mt-10 flex items-center gap-8 rounded-full px-10 py-6" style={{ ["--d" as string]: 6 }}>
           <span className="slide-caption shrink-0 font-semibold text-muted-foreground">כלכלת יחידה:</span>
           <div className="slide-chrome flex flex-wrap gap-4">
             {unit.map((u) => (
@@ -150,7 +150,7 @@ export function HealthFundsSlide() {
   const today = ["נפילה", "שעות עד שמישהו מגיע", "אשפוז ממושך וסיבוכים"];
   const withUs = ["נפילה", "זיהוי וקריאה אוטומטיים", "מענה תוך דקות"];
   return (
-    <SlideLayout section="פרק 04 · שוק ומודל עסקי">
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="none">
       <div className="absolute inset-y-0 end-0 w-[680px] overflow-hidden">
         <img src={callCenter} alt="מוקד חירום 24/7" className="reveal-zoom h-full w-full object-cover object-[30%_center]" />
         <div className="fade-start absolute inset-0" />
@@ -227,19 +227,19 @@ export function MarketSlide() {
       </div>
 
       <div className="absolute end-[130px] top-[190px] h-[720px] w-[720px]">
-        <div className="rise absolute inset-0 flex items-start justify-center rounded-full border border-border bg-secondary/40 pt-[60px]" style={{ ["--d" as string]: 2 }}>
+        <div className="rise absolute inset-0 flex items-start justify-center rounded-full border border-border bg-secondary/40 pt-[44px]" style={{ ["--d" as string]: 2 }}>
           <div className="text-center">
             <p className="slide-stat-md">1.286M</p>
             <p className="slide-caption text-muted-foreground">בני 65+ בישראל</p>
           </div>
         </div>
-        <div className="rise absolute inset-[150px] flex items-start justify-center rounded-full border border-signal/30 bg-signal-soft pt-[56px]" style={{ ["--d" as string]: 3 }}>
+        <div className="rise absolute inset-[130px] flex items-start justify-center rounded-full border border-signal/30 bg-signal-soft pt-[34px]" style={{ ["--d" as string]: 3 }}>
           <div className="text-center">
             <p className="slide-card-title text-[52px]">~580K</p>
             <p className="slide-caption text-muted-foreground">בני 75 ומעלה</p>
           </div>
         </div>
-        <div className="bg-signal-gradient glow-signal rise absolute inset-[270px] flex items-center justify-center rounded-full text-primary-foreground" style={{ ["--d" as string]: 4 }}>
+        <div className="bg-signal-gradient glow-signal rise absolute inset-[265px] flex items-center justify-center rounded-full text-primary-foreground" style={{ ["--d" as string]: 4 }}>
           <div className="text-center">
             <p className="slide-card-title text-[48px]">280K</p>
             <p className="slide-footer font-semibold">גרים לבד</p>
@@ -273,7 +273,7 @@ export function RoadmapSlide() {
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
           מהוכחת ערך — <span className="text-signal-gradient">לסטנדרט לאומי.</span>
         </h2>
-        <div className="relative mt-20">
+        <div className="relative mt-24">
           <div className="absolute inset-x-0 top-[40px] h-[3px] rounded-full bg-gradient-to-l from-signal to-safe opacity-50" />
           <div className="grid grid-cols-4 gap-8">
             {phases.map((p, i) => (
@@ -281,7 +281,7 @@ export function RoadmapSlide() {
                 <span className="relative z-10 flex h-[82px] w-[82px] items-center justify-center rounded-full border-2 border-signal/60 bg-ink text-signal">
                   {p.icon}
                 </span>
-                <div className="surface-card mt-8 min-h-[330px] rounded-3xl p-8">
+                <div className="surface-card mt-8 min-h-[420px] rounded-3xl p-9">
                   <p className="slide-kicker text-signal">{p.tag}</p>
                   <h3 className="slide-card-title mt-4">{p.title}</h3>
                   <p className="slide-body mt-4 text-foreground/75">{p.text}</p>
@@ -308,7 +308,7 @@ export function AskSlide() {
   ];
   return (
     <SlideLayout section="פרק 05 · ההשקעה" bg="flip">
-      <div className="absolute start-[110px] top-[180px] w-[820px]">
+      <div className="absolute start-[110px] top-[220px] w-[820px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>ההזדמנות</Kicker>
         </div>
@@ -327,11 +327,11 @@ export function AskSlide() {
           </span>
         </div>
       </div>
-      <div className="absolute end-[110px] top-[200px] w-[760px]">
+      <div className="absolute end-[110px] top-[230px] w-[760px]">
         <p className="slide-kicker rise text-safe" style={{ ["--d" as string]: 2 }}>שימוש בכספים</p>
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 space-y-7">
           {funds.map((f, i) => (
-            <div key={f} className="surface-card rise rounded-3xl px-9 py-7" style={{ ["--d" as string]: 3 + i }}>
+            <div key={f} className="surface-card rise rounded-3xl px-9 py-8" style={{ ["--d" as string]: 3 + i }}>
               <div className="flex items-center justify-between gap-6">
                 <span className="slide-body font-medium">{f}</span>
                 <span className="slide-chrome">

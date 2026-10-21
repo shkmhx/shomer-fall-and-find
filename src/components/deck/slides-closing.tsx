@@ -7,9 +7,11 @@ import { promoVideoUrl } from "./promo-video";
 export function ClosingSlide() {
   return (
     <SlideLayout section="סיכום" bg="none">
-      <img src={watchHero} alt="שעון שומר" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-55" />
-      <div className="fade-start absolute inset-0" />
-      <div className="absolute start-[110px] top-1/2 z-10 w-[1080px] -translate-y-1/2">
+      <div className="absolute inset-y-0 end-0 w-[900px] overflow-hidden">
+        <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover object-[45%_center] opacity-80" />
+        <div className="fade-start absolute inset-0" />
+      </div>
+      <div className="absolute start-[110px] top-1/2 z-10 w-[1060px] -translate-y-1/2">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>השורה התחתונה</Kicker>
         </div>

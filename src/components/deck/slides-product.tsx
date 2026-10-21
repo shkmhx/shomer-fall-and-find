@@ -53,7 +53,7 @@ export function RevealSlide() {
         <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
           הכירו את <span className="text-signal-gradient">שומר.</span>
         </h2>
-        <p className="slide-body-lg rise mx-auto mt-5 max-w-[1200px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
+        <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
           שעון מצוקה חכם, מעוצב וקל משקל — שנבנה במיוחד עבור אנשים מבוגרים.
         </p>
       </div>
@@ -144,7 +144,7 @@ export function PillarsSlide() {
     },
   ];
   return (
-    <SlideLayout section="פרק 03 · הפתרון">
+    <SlideLayout section="פרק 03 · הפתרון" bg="none">
       <div className="absolute inset-y-0 end-0 w-[760px] overflow-hidden">
         <img src={wristWater} alt="שעון שומר על יד תחת מים" className="reveal-zoom h-full w-full object-cover object-[40%_center]" />
         <div className="fade-start absolute inset-0" />
@@ -160,9 +160,9 @@ export function PillarsSlide() {
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
           הגנה אקטיבית. <span className="text-signal-gradient">אפס פשרות.</span>
         </h2>
-        <div className="mt-12 flex flex-col gap-6">
+        <div className="mt-10 flex flex-col gap-5">
           {pillars.map((p, i) => (
-            <div key={p.title} className="surface-card rise flex gap-7 rounded-3xl p-8" style={{ ["--d" as string]: 2 + i }}>
+            <div key={p.title} className="surface-card rise flex items-center gap-7 rounded-3xl px-8 py-7" style={{ ["--d" as string]: 2 + i }}>
               <span className="bg-signal-gradient flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-2xl text-primary-foreground">
                 {p.icon}
               </span>
