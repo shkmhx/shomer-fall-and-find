@@ -395,5 +395,5 @@
 }
 
 .slide-content.slide-bg-solid {
-  background: radial-gradient(90% 80% at 100% 0%, oklch(0.2 0.03 212) 0%, var(--ink-deep) 60%);
+  background: radial-gradient(42% 60% at 100% 0%, oklch(0.2 0.03 212) 0%, var(--ink-deep) 100%);
 }
