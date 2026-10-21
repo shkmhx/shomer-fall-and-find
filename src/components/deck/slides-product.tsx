@@ -16,6 +16,22 @@ import { Kicker, SlideLayout } from "./SlideLayout";
 import watchHero from "@/assets/watch-hero.jpg";
 import wristWater from "@/assets/wrist-water.jpg";
 
+type CalloutDef = { icon: ReactNode; title: string; text: string };
+function Callout({ c, i }: { c: CalloutDef; i: number }) {
+  return (
+    <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
+      <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl text-signal">
+        {c.icon}
+      </span>
+      <div>
+        <p className="slide-card-title text-[32px]">{c.title}</p>
+        <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
+      </div>
+    </div>
+  );
+}
+
+
 /* 06 — Product reveal */
 export function RevealSlide() {
   const left: { icon: ReactNode; title: string; text: string }[] = [
@@ -28,17 +44,6 @@ export function RevealSlide() {
     { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
     { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
-  const Callout = ({ c, i }: { c: (typeof left)[number]; i: number }) => (
-    <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
-      <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl text-signal">
-        {c.icon}
-      </span>
-      <div>
-        <p className="slide-card-title text-[32px]">{c.title}</p>
-        <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
-      </div>
-    </div>
-  );
   return (
     <SlideLayout section="פרק 03 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
