@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, LayoutGrid, Printer, Shrink, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScaledSlide } from "./ScaledSlide";
@@ -75,6 +75,17 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
   }, [poke]);
 
   const { Component } = current;
+  // Memoized so control-bar state changes never re-render (and re-animate) the slide.
+  const slideNode = useMemo(
+    () => (
+      <SlideMetaContext.Provider value={{ index, total }}>
+        <div key={index}>
+          <Component />
+        </div>
+      </SlideMetaContext.Provider>
+    ),
+    [Component, index, total],
+  );
 
   return (
     <div
@@ -95,13 +106,7 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
       }}
     >
       <div className={cn("absolute inset-0", !isFs && "p-4 pb-24 md:p-8 md:pb-28")}>
-        <ScaledSlide>
-          <SlideMetaContext.Provider value={{ index, total }}>
-            <div key={index}>
-              <Component />
-            </div>
-          </SlideMetaContext.Provider>
-        </ScaledSlide>
+        <ScaledSlide>{slideNode}</ScaledSlide>
       </div>
 
       {/* progress */}
@@ -122,7 +127,7 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
         <CtrlButton label="הקודם" onClick={prev} disabled={index === 0}>
           <ChevronRight size={20} />
         </CtrlButton>
-        <span className="min-w-[78px] text-center text-sm font-medium tabular-nums text-muted-foreground">
+        <span dir="ltr" className="min-w-[78px] text-center text-sm font-medium tabular-nums text-muted-foreground">
           {index + 1} / {total}
         </span>
         <CtrlButton label="הבא" onClick={next} disabled={index === total - 1}>
