@@ -163,7 +163,10 @@ export function HealthFundsSlide() {
           כל שעה על הרצפה <span className="text-signal-gradient">עולה ביוקר.</span>
         </h2>
         <p className="slide-body-lg rise mt-6 max-w-[1000px] text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          הקופות מפסידות מיליוני שקלים בשנה על ימי אשפוז וסיבוכים של שכיבה ממושכת אחרי נפילה.
+          לפי לאומית: 40% מהמאושפזים אחרי נפילה לא חוזרים לחיים עצמאיים, ו-25% מהם נפטרים בשנה שאחרי השבר. מי שנפל פעם — בסיכון פי 2–3 ליפול שוב.
+        </p>
+        <p className="slide-footer rise mt-3 text-muted-foreground/80" style={{ ["--d" as string]: 2 }}>
+          מקור: לאומית שירותי בריאות, "נפילות בגיל המבוגר"
         </p>
         <div className="rise mt-12 space-y-10" style={{ ["--d" as string]: 3 }}>
           <Row label="היום" items={today} />
