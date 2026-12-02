@@ -170,64 +170,44 @@ export function MomentsSlide() {
 export function AftermathSlide() {
   const reasons = [
     { icon: <Smartphone size={36} />, text: "הטלפון הנייד נשאר על הטעינה בסלון." },
-    { icon: <BellOff size={36} />, text: "לחצן המצוקה מורד לפני המקלחת או השינה — ולפעמים פשוט כי הוא לא נוח." },
+    { icon: <BellOff size={36} />, text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
     { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
   ];
-  const support = [
-    { value: "28–35%", label: <>מבני <bdi dir="ltr">65+</bdi> נופלים בכל שנה</>, src: "WHO" },
-    { value: "8 ימים", label: <>משך אשפוז ממוצע לבני <bdi dir="ltr">80+</bdi> לאחר נפילה ושכיבה ממושכת</>, src: "British Geriatrics Society" },
+  const stats = [
+    { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
+    { value: "שעה+", label: "שכיבה על הרצפה — סף זמן קריטי המשפיע על חומרת הפגיעה והצורך באשפוז", src: "Nursing Older People, 2025" },
+    { value: "8 ימים", label: "משך אשפוז ממוצע לבני 80+ לאחר נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
   ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
       <img src={sceneNight} alt="מסדרון חשוך בלילה" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-45" />
       <div className="fade-start absolute inset-0" />
-      <div className="absolute start-[110px] top-[185px] z-10 w-[950px]">
+      <div className="absolute start-[110px] top-[180px] z-10 w-[980px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>הבעיה האמיתית</Kicker>
         </div>
-        <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
+        <h2 className="slide-title-lg rise mt-8" style={{ ["--d" as string]: 1 }}>
           הנפילה היא רק <span className="text-signal-gradient">ההתחלה.</span>
         </h2>
-        <div className="rise mt-9 border-s-4 border-signal ps-8" style={{ ["--d" as string]: 2 }}>
-          <p className="slide-body-lg font-medium text-foreground">
-            מה שקובע הוא מה שקורה <span className="text-signal">בדקות</span>
-            {" — וב"}
-            <span className="text-signal">שעות</span>
-            {" — שאחריה."}
-          </p>
-        </div>
-        <ul className="mt-9 space-y-5">
+        <p className="slide-body-lg rise mt-8 text-foreground/80" style={{ ["--d" as string]: 2 }}>
+          מה שקובע הוא מה שקורה בדקות — ובשעות — שאחריה.
+        </p>
+        <ul className="mt-12 space-y-6">
           {reasons.map((r, i) => (
             <li key={r.text} className="rise flex items-center gap-6" style={{ ["--d" as string]: 3 + i }}>
-              <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full text-signal">
+              <span className="surface-signal flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full text-signal">
                 {r.icon}
               </span>
-              <span className="slide-body text-foreground/85">{r.text}</span>
+              <span className="slide-body">{r.text}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="absolute end-[110px] top-[185px] z-10 flex w-[600px] flex-col gap-6">
-        <div
-          className="surface-card glow-signal rise rounded-[36px] border-2 border-signal/60 px-10 pb-9 pt-10"
-          style={{ ["--d" as string]: 3 }}
-        >
-          <p className="slide-stat-xl text-signal">שעה+</p>
-          <p className="slide-body mt-4 font-medium text-foreground">
-            שכיבה על הרצפה — סף זמן קריטי המשפיע על חומרת הפגיעה והצורך באשפוז
-          </p>
-          <p className="slide-footer mt-4 text-muted-foreground">מקור: Nursing Older People, 2025</p>
-        </div>
-        {support.map((s, i) => (
-          <div
-            key={s.value}
-            className="surface-card rise flex items-center gap-6 rounded-3xl px-8 py-6"
-            style={{ ["--d" as string]: 4 + i }}
-          >
-            <p className="slide-body-lg shrink-0 font-display font-bold whitespace-nowrap text-foreground/90">
-              <bdi dir="ltr">{s.value}</bdi>
-            </p>
-            <p className="slide-caption text-foreground/80">{s.label}</p>
+      <div className="absolute end-[110px] top-[200px] z-10 flex w-[560px] flex-col gap-6">
+        {stats.map((s, i) => (
+          <div key={s.value} className="surface-card rise rounded-3xl px-9 py-7" style={{ ["--d" as string]: 4 + i }}>
+            <p className="slide-stat-md text-signal">{s.value}</p>
+            <p className="slide-caption mt-3">{s.label}</p>
             <p className="slide-footer mt-2 text-muted-foreground">מקור: {s.src}</p>
           </div>
         ))}

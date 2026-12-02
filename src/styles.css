@@ -167,7 +167,6 @@
   --slide-chrome: 20px;
   --slide-stat: 120px;
   --slide-stat-md: 80px;
-  --slide-stat-xl: 168px;
   --slide-card-title: 38px;
 }
 
@@ -232,14 +231,6 @@
 }
 .slide-stat-md {
   font-size: var(--slide-stat-md);
-}
-.slide-stat-xl {
-  font-family: var(--font-display);
-  font-size: var(--slide-stat-xl);
-  line-height: 0.88;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
 }
 .slide-card-title {
   font-size: var(--slide-card-title);

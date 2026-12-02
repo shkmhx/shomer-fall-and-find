@@ -45,7 +45,7 @@ export function RevealSlide() {
     { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
   return (
-    <SlideLayout section="פרק 04 · הפתרון" bg="none">
+    <SlideLayout section="פרק 03 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
           <Kicker>הפתרון שלנו</Kicker>
@@ -78,19 +78,19 @@ export function RevealSlide() {
 export function FlowSlide() {
   const steps: { icon: ReactNode; title: string; text: string; tone: "signal" | "safe" }[] = [
     { icon: <Activity size={44} />, title: "זיהוי", text: "החיישנים מזהים החלקה, נפילה או אובדן תנועה פתאומי.", tone: "signal" },
-    { icon: <Vibrate size={44} />, title: "בדיקה", text: "השעון מרטיט ומציג התראה, ומחכה לתגובה.", tone: "signal" },
+    { icon: <Vibrate size={44} />, title: "בדיקה", text: "השעון מתריע על פרק כף היד ומחכה לתגובה.", tone: "signal" },
     { icon: <BellRing size={44} />, title: "קריאה אוטומטית", text: "אין תגובה? קריאת המצוקה יוצאת לבד — גם בחוסר הכרה.", tone: "signal" },
     { icon: <PhoneCall size={44} />, title: "שיחה קולית", text: "שיחה דו-כיוונית מהרמקול המובנה, ישירות למוקד או למשפחה.", tone: "safe" },
     { icon: <HeartHandshake size={44} />, title: "עזרה בדרך", text: "המשפחה מקבלת התראה באפליקציה. זמן תגובה של דקות.", tone: "safe" },
   ];
   return (
-    <SlideLayout section="פרק 04 · הפתרון">
+    <SlideLayout section="פרק 03 · הפתרון">
       <div className="absolute inset-x-[110px] top-[170px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>איך זה עובד</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          מנפילה לעזרה — <span className="text-signal-gradient">באופן אוטומטי.</span>
+          מנפילה לעזרה — <span className="text-signal-gradient">אוטומטית.</span>
         </h2>
         <div className="relative mt-20">
           <div className="absolute inset-x-[150px] top-[58px] h-[3px] rounded-full bg-gradient-to-l from-signal via-signal to-safe opacity-60" />
@@ -144,7 +144,7 @@ export function PillarsSlide() {
     },
   ];
   return (
-    <SlideLayout section="פרק 04 · הפתרון" bg="none">
+    <SlideLayout section="פרק 03 · הפתרון" bg="none">
       <div className="absolute inset-y-0 end-0 w-[760px] overflow-hidden">
         <img src={wristWater} alt="שעון שומר על יד תחת מים" className="reveal-zoom h-full w-full object-cover object-[40%_center]" />
         <div className="fade-start absolute inset-0" />

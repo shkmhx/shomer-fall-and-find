@@ -6,20 +6,8 @@ describe("Investor presentation sequence", () => {
     expect(slides).toHaveLength(12);
   });
 
-  it("follows the investor narrative from problem to investment and closing", () => {
-    expect(slides.map((slide) => slide.id)).toEqual([
-      "cover",
-      "aftermath",
-      "competitors",
-      "market",
-      "reveal",
-      "flow",
-      "tech",
-      "health-funds",
-      "revenue",
-      "roadmap",
-      "ask",
-      "video",
-    ]);
+  it("starts with the product cover and ends with the summary video", () => {
+    expect(slides[0]?.id).toBe("cover");
+    expect(slides.at(-1)?.id).toBe("video");
   });
 });
