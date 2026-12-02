@@ -147,43 +147,53 @@ function Row({ label, items, good }: { label: string; items: string[]; good?: bo
 
 /* 11 — Value for health funds */
 export function HealthFundsSlide() {
-  const today = ["נפילה", "שעות עד שמישהו מגיע", "אשפוז ממושך וסיבוכים"];
+  const today = ["נפילה", "שעות על הרצפה", "אשפוז ממושך וסיבוכים"];
   const withUs = ["נפילה", "זיהוי וקריאה אוטומטיים", "מענה תוך דקות"];
+  const gains = [
+    { icon: <Hospital size={30} />, t: "פחות ימי אשפוז", s: "עזרה מגיעה לפני סיבוכי שכיבה" },
+    { icon: <Clock size={30} />, t: "מידע בזמן אמת", s: "הקופה יודעת על הנפילה מיד" },
+    { icon: <ShieldCheck size={30} />, t: "מניעת נפילה חוזרת", s: "מעקב אחרי מי שכבר נפל" },
+  ];
   return (
     <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="none">
-      <div className="absolute inset-y-0 end-0 w-[680px] overflow-hidden">
+      <div className="absolute inset-y-0 end-0 w-[640px] overflow-hidden">
         <img src={callCenter} alt="מוקד חירום 24/7" className="reveal-zoom h-full w-full object-cover object-[30%_center]" />
         <div className="fade-start absolute inset-0" />
       </div>
-      <div className="absolute start-[110px] top-[170px] z-10 w-[1140px]">
+      <div className="absolute start-[110px] top-[150px] z-10 w-[1180px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>הערך לקופות החולים</Kicker>
         </div>
-        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          כל שעה על הרצפה <span className="text-signal-gradient">עולה ביוקר.</span>
+        <h2 className="slide-title rise mt-5" style={{ ["--d" as string]: 1 }}>
+          כל שעה על הרצפה <span className="text-signal-gradient">עולה לקופה.</span>
         </h2>
-        <p className="slide-body-lg rise mt-6 max-w-[1000px] text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          לפי לאומית: 40% מהמאושפזים אחרי נפילה לא חוזרים לחיים עצמאיים, ו-25% מהם נפטרים בשנה שאחרי השבר. מי שנפל פעם — בסיכון פי 2–3 ליפול שוב.
+        <p className="slide-body-lg rise mt-5 text-foreground/80" style={{ ["--d" as string]: 2 }}>
+          40% מהמאושפזים אחרי נפילה לא חוזרים לעצמאות. מי שנפל — בסיכון פי 2–3.
         </p>
-        <p className="slide-footer rise mt-3 text-muted-foreground/80" style={{ ["--d" as string]: 2 }}>
-          מקור: לאומית שירותי בריאות, "נפילות בגיל המבוגר"
-        </p>
-        <div className="rise mt-12 space-y-10" style={{ ["--d" as string]: 3 }}>
+        <div className="rise mt-7 space-y-6" style={{ ["--d" as string]: 3 }}>
           <Row label="היום" items={today} />
           <Row label="עם שומר" items={withUs} good />
         </div>
-        <div className="rise mt-12 grid grid-cols-3 gap-6" style={{ ["--d" as string]: 5 }}>
-          {[
-            { icon: <Clock size={30} />, t: "זמן תגובה של דקות" },
-            { icon: <Hospital size={30} />, t: "פחות אשפוזים חוזרים" },
-            { icon: <ShieldCheck size={30} />, t: "מצילים חיים" },
-          ].map((x) => (
-            <div key={x.t} className="surface-card flex items-center gap-4 rounded-2xl px-6 py-5">
-              <span className="text-safe">{x.icon}</span>
-              <span className="slide-caption font-semibold">{x.t}</span>
+        <div className="rise mt-7 grid grid-cols-3 gap-5" style={{ ["--d" as string]: 4 }}>
+          {gains.map((x) => (
+            <div key={x.t} className="surface-card rounded-2xl px-6 py-5">
+              <div className="flex items-center gap-3">
+                <span className="text-safe">{x.icon}</span>
+                <span className="slide-caption font-semibold">{x.t}</span>
+              </div>
+              <p className="slide-footer mt-2 text-foreground/70">{x.s}</p>
             </div>
           ))}
         </div>
+        <div className="surface-card rise mt-6 rounded-2xl px-7 py-4" style={{ ["--d" as string]: 5 }}>
+          <p className="slide-caption">
+            <span className="font-bold text-signal">מי משלם היום על לחצני מצוקה?</span> ביטוח לאומי ומשרד הרווחה, לא הקופות.
+            ההזדמנות: פיילוט למבוטחים שכבר נפלו.
+          </p>
+        </div>
+        <p className="slide-footer rise mt-4 text-muted-foreground/80" style={{ ["--d" as string]: 5 }}>
+          מקורות: לאומית שירותי בריאות, "נפילות בגיל המבוגר"; אתר ביטוח לאומי — לחצן מצוקה לזכאי גמלת סיעוד
+        </p>
       </div>
     </SlideLayout>
   );
