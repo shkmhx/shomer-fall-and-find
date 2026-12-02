@@ -171,12 +171,12 @@ export function AftermathSlide() {
   const reasons = [
     { icon: <Smartphone size={36} />, text: "הטלפון הנייד נשאר על הטעינה בסלון." },
     { icon: <BellOff size={36} />, text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
-    { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
+    { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין שום דרך להזעיק עזרה." },
   ];
   const stats = [
     { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
-    { value: "שעה+", label: "שכיבה על הרצפה — סף זמן קריטי המשפיע על חומרת הפגיעה והצורך באשפוז", src: "Nursing Older People, 2025" },
-    { value: "8 ימים", label: "משך אשפוז ממוצע לבני 80+ לאחר נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
+    { value: "שעה+", label: "על הרצפה — סף שבו מומלץ לפנות לבית חולים", src: "Nursing Older People, 2025" },
+    { value: "8 ימים", label: "אשפוז ממוצע לבני 80+ אחרי נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
   ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
