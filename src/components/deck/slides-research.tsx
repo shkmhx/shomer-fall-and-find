@@ -4,7 +4,7 @@ import { Kicker, SlideLayout, Source } from "./SlideLayout";
 const COLS = ["Watch-Me Power", "Watch-Me Classic", "SafeMe (יוסי אמבולנס)", "שומר"];
 const ROWS: { label: string; v: string[] }[] = [
   { label: "מחיר", v: ["1,500 ₪ + שנת תקשורת", "1,400 ₪ + שנת תקשורת", "150 ₪ מנוי חודשי", "להשלים"] },
-  { label: "זיהוי נפילה", v: ["כן, עם הסתייגות יצרן", "כן, עם הסתייגות יצרן", "כן", "כן + ביטול אוטומטי של התראות שווא"] },
+  { label: "זיהוי נפילה", v: ["כן, עם הסתייגות יצרן", "כן, עם הסתייגות יצרן", "כן", "כן + סינון התראות שווא"] },
   { label: "למי מתקשר", v: ["3 אנשי קשר ברצף", "3 אנשי קשר ברצף", "מוקד רפואי 24/7", "מוקד 24/7 + משפחה"] },
   { label: "סוללה", v: ["עד 4 ימים", "לא צוין", "לא צוין", "שבועות (יעד)"] },
   { label: "חיבור לקופה", v: ["אין", "אין", "אין", "דיווח אירועים לקופה"] },
@@ -50,20 +50,20 @@ export function CompetitorsSlide() {
 }
 
 const SENSORS = [
-  { icon: <Activity size={34} />, t: "מד תאוצה 3 צירים", d: "מזהה את המכה והתאוצה החדה של הנפילה" },
+  { icon: <Activity size={34} />, t: "מד תאוצה בן 3 צירים", d: "מזהה את המכה והתאוצה החדה של הנפילה" },
   { icon: <Compass size={34} />, t: "ג׳ירוסקופ", d: "מודד סיבוב גוף — מבדיל נפילה מהנחת יד חזקה" },
-  { icon: <Gauge size={34} />, t: "ברומטר", d: "מזהה ירידת גובה של כמטר — ראש מהעמידה לרצפה" },
+  { icon: <Gauge size={34} />, t: "ברומטר", d: "מזהה ירידת גובה של כמטר — מעמידה לרצפה" },
   { icon: <HeartPulse size={34} />, t: "חיישן דופק (PPG)", d: "מאשר שהשעון על היד ומזהה חריגות אחרי האירוע" },
-  { icon: <Cpu size={34} />, t: "בינה מלאכותית בשעון", d: "מודל קטן שרץ בשעון ומוריד התראות שווא" },
-  { icon: <Radio size={34} />, t: "eSIM + GPS", d: "שיחה ומיקום בלי טלפון ובלי Wi-Fi" },
+  { icon: <Cpu size={34} />, t: "בינה מלאכותית בשעון", d: "מודל קטן שרץ בשעון ומפחית התראות שווא" },
+  { icon: <Radio size={34} />, t: "eSIM + GPS", d: "שיחה ומיקום בלי טלפון ובלי Wi‑Fi" },
   { icon: <Mic size={34} />, t: "רמקול ומיקרופון חזקים", d: "שיחה קולית עם המוקד מהיד" },
-  { icon: <Battery size={34} />, t: "מעבד חסכוני", d: "החיישנים ערים, השאר ישן — לסוללה של שבועות" },
+  { icon: <Battery size={34} />, t: "מעבד חסכוני באנרגיה", d: "החיישנים פועלים ברקע ושאר הרכיבים במצב שינה — לחיסכון באנרגיה" },
 ];
 
 /* Technology */
 export function TechSlide() {
   return (
-    <SlideLayout section="פרק 03 · טכנולוגיה" bg="flip">
+    <SlideLayout section="פרק 04 · הפתרון והטכנולוגיה" bg="flip">
       <div className="absolute inset-x-[110px] top-[160px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker tone="safe">מה יש בפנים</Kicker>
@@ -80,11 +80,13 @@ export function TechSlide() {
             </div>
           ))}
         </div>
-        <p className="slide-caption rise mt-8 text-foreground/80" style={{ ["--d" as string]: 6 }}>
-          מחקרים מראים שמד תאוצה וג׳ירוסקופ יחד מזהים נפילות טוב יותר ממד תאוצה לבד, וברומטר עוזר לזהות ירידת גובה.
-        </p>
-        <div className="mt-4">
-          <Source>CareFall (UAM, 2023); ICMLCA 2025; UNSW 2022; Sensors 25(17) 2025.</Source>
+        <div className="rise mt-6 flex items-center justify-between gap-10" style={{ ["--d" as string]: 6 }}>
+          <p className="slide-caption max-w-[1080px] text-foreground/80">
+            שילוב מד תאוצה וג׳ירוסקופ משפר את זיהוי הנפילות; ברומטר מסייע בזיהוי ירידת גובה.
+          </p>
+          <div className="shrink-0">
+            <Source>CareFall (UAM, 2023); ICMLCA 2025; UNSW 2022; Sensors 25(17) 2025.</Source>
+          </div>
         </div>
       </div>
     </SlideLayout>

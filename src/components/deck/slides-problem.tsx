@@ -170,12 +170,12 @@ export function MomentsSlide() {
 export function AftermathSlide() {
   const reasons = [
     { icon: <Smartphone size={36} />, text: "הטלפון הנייד נשאר על הטעינה בסלון." },
-    { icon: <BellOff size={36} />, text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
+    { icon: <BellOff size={36} />, text: "לחצן המצוקה מורד לפני המקלחת או השינה — ולפעמים פשוט כי הוא לא נוח." },
     { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
   ];
   const support = [
-    { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
-    { value: "8 ימים", label: "משך אשפוז ממוצע לבני 80+ לאחר נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
+    { value: "28–35%", label: <>מבני <bdi dir="ltr">65+</bdi> נופלים בכל שנה</>, src: "WHO" },
+    { value: "8 ימים", label: <>משך אשפוז ממוצע לבני <bdi dir="ltr">80+</bdi> לאחר נפילה ושכיבה ממושכת</>, src: "British Geriatrics Society" },
   ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
@@ -225,7 +225,7 @@ export function AftermathSlide() {
             style={{ ["--d" as string]: 4 + i }}
           >
             <p className="slide-body-lg shrink-0 font-display font-bold whitespace-nowrap text-foreground/90">
-              {s.value}
+              <bdi dir="ltr">{s.value}</bdi>
             </p>
             <p className="slide-caption text-foreground/80">{s.label}</p>
             <p className="slide-footer mt-2 text-muted-foreground">מקור: {s.src}</p>

@@ -70,7 +70,7 @@ export function VideoSlide() {
         )}
       </div>
       <p className="slide-caption rise absolute inset-x-[110px] top-[940px] text-center text-foreground/80" style={{ ["--d" as string]: 3 }}>
-        הצטרפו אלינו לקידום הפיילוט ולהבאת שומר לשוק.
+        ביטחון למבוגרים. שקט נפשי למשפחות. הצטרפו אלינו לקידום הפיילוט ולהשקת שומר.
       </p>
     </SlideLayout>
   );
