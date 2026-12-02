@@ -35,17 +35,17 @@ export function ClosingSlide() {
 /* 16 — Promo video */
 export function VideoSlide() {
   return (
-    <SlideLayout section="סיכום · סרטון המוצר" bg="none">
+    <SlideLayout section="סרטון המוצר" bg="none">
       <div className="absolute inset-x-0 top-[140px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
-          <Kicker>ענוד ושכח · שקט נפשי למשפחות</Kicker>
+          <Kicker>צפו</Kicker>
         </div>
         <h2 className="slide-title rise mt-5" style={{ ["--d" as string]: 1 }}>
           שומר <span className="text-signal-gradient">בפעולה.</span>
         </h2>
       </div>
       <div
-        className="surface-card glow-signal rise absolute left-1/2 top-[320px] h-[585px] w-[1040px] -translate-x-1/2 overflow-hidden rounded-[36px]"
+        className="surface-card glow-signal rise absolute left-1/2 top-[330px] h-[630px] w-[1120px] -translate-x-1/2 overflow-hidden rounded-[36px]"
         style={{ ["--d" as string]: 2 }}
       >
         {promoVideoUrl ? (
@@ -69,9 +69,6 @@ export function VideoSlide() {
           </div>
         )}
       </div>
-      <p className="slide-caption rise absolute inset-x-[110px] top-[940px] text-center text-foreground/80" style={{ ["--d" as string]: 3 }}>
-        הצטרפו אלינו לקידום הפיילוט ולהבאת שומר לשוק.
-      </p>
     </SlideLayout>
   );
 }
