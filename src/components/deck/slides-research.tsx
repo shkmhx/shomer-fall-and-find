@@ -13,7 +13,7 @@ const ROWS: { label: string; v: string[] }[] = [
 /* Competitors */
 export function CompetitorsSlide() {
   return (
-    <SlideLayout section="פרק 04 · מתחרים">
+    <SlideLayout section="פרק 02 · מתחרים">
       <div className="absolute inset-x-[110px] top-[160px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>מתחרים ישירים בישראל</Kicker>

@@ -6,7 +6,7 @@ import { promoVideoUrl } from "./promo-video";
 /* 15 — Closing */
 export function ClosingSlide() {
   return (
-    <SlideLayout section="פרק 08 · סיכום" bg="none">
+    <SlideLayout section="סיכום" bg="none">
       <div className="absolute inset-y-0 end-0 w-[900px] overflow-hidden">
         <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover object-[45%_center] opacity-80" />
         <div className="fade-start absolute inset-0" />
@@ -35,7 +35,7 @@ export function ClosingSlide() {
 /* 16 — Promo video */
 export function VideoSlide() {
   return (
-    <SlideLayout section="פרק 08 · סיכום וסרטון המוצר" bg="none">
+    <SlideLayout section="סיכום · סרטון המוצר" bg="none">
       <div className="absolute inset-x-0 top-[140px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
           <Kicker>ענוד ושכח · שקט נפשי למשפחות</Kicker>

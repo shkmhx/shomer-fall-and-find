@@ -2,10 +2,13 @@ import {
   Activity,
   BatteryFull,
   BellRing,
+  Droplets,
   HeartHandshake,
   PhoneCall,
   Radio,
+  Siren,
   Vibrate,
+  Volume2,
   Watch,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -13,19 +16,59 @@ import { Kicker, SlideLayout } from "./SlideLayout";
 import watchHero from "@/assets/watch-hero.jpg";
 import wristWater from "@/assets/wrist-water.jpg";
 
+type CalloutDef = { icon: ReactNode; title: string; text: string };
+function Callout({ c, i }: { c: CalloutDef; i: number }) {
+  return (
+    <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
+      <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl text-signal">
+        {c.icon}
+      </span>
+      <div>
+        <p className="slide-card-title text-[32px]">{c.title}</p>
+        <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
+      </div>
+    </div>
+  );
+}
+
+
 /* 06 — Product reveal */
 export function RevealSlide() {
+  const left: { icon: ReactNode; title: string; text: string }[] = [
+    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד" },
+    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "עמיד למים, אדים וזעזועים" },
+    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "בלי טעינה יומית" },
+  ];
+  const right: { icon: ReactNode; title: string; text: string }[] = [
+    { icon: <Activity size={32} />, title: "חיישנים מתקדמים", text: "מזהים החלקה, נפילה ואובדן תנועה" },
+    { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
+    { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
+  ];
   return (
     <SlideLayout section="פרק 02 · הפתרון" bg="none">
-      <div className="absolute inset-x-[110px] top-[190px] text-center">
-        <h2 className="slide-title rise tracking-normal" style={{ ["--d" as string]: 0 }}>
-          <span className="text-signal">שומר</span> הוא שעון חכם שמזהה נפילה ומזעיק עזרה אוטומטית כשאין תגובה,
-          <br />
-          <span className="text-safe">כדי שאדם מבוגר לא יישאר לבד ללא יכולת לקרוא לעזרה.</span>
+      <div className="absolute inset-x-0 top-[150px] text-center">
+        <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
+          <Kicker>הפתרון שלנו</Kicker>
+        </div>
+        <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
+          הכירו את <span className="text-signal-gradient">שומר.</span>
         </h2>
+        <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
+          שעון מצוקה חכם, מעוצב וקל משקל — שנבנה במיוחד עבור אנשים מבוגרים.
+        </p>
       </div>
-      <div className="absolute left-1/2 top-[600px] h-[380px] w-[560px] -translate-x-1/2 overflow-hidden">
+      <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
         <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover" />
+      </div>
+      <div className="absolute start-[110px] top-[470px] flex w-[470px] flex-col gap-6">
+        {right.map((c, i) => (
+          <Callout key={c.title} c={c} i={i} />
+        ))}
+      </div>
+      <div className="absolute end-[110px] top-[470px] flex w-[470px] flex-col gap-6">
+        {left.map((c, i) => (
+          <Callout key={c.title} c={c} i={i + 3} />
+        ))}
       </div>
     </SlideLayout>
   );

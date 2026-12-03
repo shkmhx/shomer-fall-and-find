@@ -36,7 +36,7 @@ export function CustomersSlide() {
     },
   ];
   return (
-    <SlideLayout section="פרק 05 · שוק ומודל עסקי">
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי">
       <div className="absolute inset-x-[110px] top-[160px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>מי משלם — ולמה</Kicker>
@@ -85,7 +85,7 @@ export function RevenueSlide() {
   ];
   const unit = ["עלות ייצור ליחידה", "מרווח גולמי", "LTV ללקוח", "עלות גיוס לקוח (CAC)"];
   return (
-    <SlideLayout section="פרק 05 · שוק ומודל עסקי" bg="flip">
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="flip">
       <div className="absolute inset-x-[110px] top-[160px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>המודל העסקי</Kicker>
@@ -155,7 +155,7 @@ export function HealthFundsSlide() {
     { icon: <ShieldCheck size={30} />, t: "מניעת נפילה חוזרת", s: "מעקב אחרי מי שכבר נפל" },
   ];
   return (
-    <SlideLayout section="פרק 05 · שוק ומודל עסקי" bg="none">
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="none">
       <div className="absolute inset-y-0 end-0 w-[640px] overflow-hidden">
         <img src={callCenter} alt="מוקד חירום 24/7" className="reveal-zoom h-full w-full object-cover object-[30%_center]" />
         <div className="fade-start absolute inset-0" />
@@ -208,7 +208,7 @@ export function MarketSlide() {
   ];
   const max = 1.3;
   return (
-    <SlideLayout section="פרק 05 · שוק ומודל עסקי" bg="flip">
+    <SlideLayout section="פרק 04 · שוק ומודל עסקי" bg="flip">
       <div className="absolute start-[110px] top-[170px] w-[860px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>גודל השוק</Kicker>
@@ -278,7 +278,7 @@ export function RoadmapSlide() {
     { icon: <Rocket size={36} />, title: "התרחבות בינלאומית", text: "יציאה לשווקים עם אוכלוסייה מזדקנת.", tag: "שלב 4" },
   ];
   return (
-    <SlideLayout section="פרק 06 · אסטרטגיה">
+    <SlideLayout section="פרק 05 · אסטרטגיה">
       <div className="absolute inset-x-[110px] top-[170px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>מפת דרכים</Kicker>
@@ -320,7 +320,7 @@ export function AskSlide() {
     "שיווק, מכירות והקמת מוקד 24/7",
   ];
   return (
-    <SlideLayout section="פרק 07 · ההשקעה" bg="flip">
+    <SlideLayout section="פרק 05 · ההשקעה" bg="flip">
       <div className="absolute start-[110px] top-[220px] w-[820px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>ההזדמנות</Kicker>
