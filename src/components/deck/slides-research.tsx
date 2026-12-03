@@ -1,6 +1,6 @@
 import { Activity, Battery, Compass, Cpu, Gauge, HeartPulse, Mic, Radio } from "lucide-react";
 import { Kicker, SlideLayout, Source } from "./SlideLayout";
-import techDiagram from "@/assets/tech-diagram.png.asset.json";
+import techDiagram from "@/assets/tech-diagram-cut.png.asset.json";
 
 const COLS = ["Watch-Me Power", "Watch-Me Classic", "SafeMe (יוסי אמבולנס)", "שומר"];
 const ROWS: { label: string; v: string[] }[] = [
