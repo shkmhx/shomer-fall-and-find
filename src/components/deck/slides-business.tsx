@@ -314,10 +314,10 @@ export function RoadmapSlide() {
 /* 14 — The ask */
 export function AskSlide() {
   const funds = [
-    "פיתוח מוצר וייצור סדרה ראשונה",
-    "תקינה ואישורים רגולטוריים",
-    "פיילוטים עם קופות חולים",
-    "שיווק, מכירות והקמת מוקד 24/7",
+    { t: "פיתוח מוצר וייצור סדרה ראשונה", pct: 40 },
+    { t: "תקינה ואישורים רגולטוריים", pct: 25 },
+    { t: "פיילוטים עם קופות חולים", pct: 20 },
+    { t: "שיווק, מכירות והקמת מוקד 24/7", pct: 15 },
   ];
   return (
     <SlideLayout section="פרק 05 · ההשקעה" bg="flip">
@@ -335,24 +335,21 @@ export function AskSlide() {
         </p>
         <div className="surface-card glow-signal rise mt-12 inline-flex flex-col rounded-[32px] px-12 py-10" style={{ ["--d" as string]: 3 }}>
           <span className="slide-kicker text-muted-foreground">סבב גיוס</span>
-          <span className="slide-subtitle mt-4 font-bold">
-            <Placeholder>סכום הגיוס — להשלים</Placeholder>
-          </span>
+          <span className="slide-subtitle mt-4 font-bold tabular-nums">$650,000</span>
+          <span className="slide-caption mt-3 text-muted-foreground">או 2.4 מיליון ₪</span>
         </div>
       </div>
       <div className="absolute end-[110px] top-[230px] w-[760px]">
         <p className="slide-kicker rise text-safe" style={{ ["--d" as string]: 2 }}>שימוש בכספים</p>
         <div className="mt-8 space-y-7">
           {funds.map((f, i) => (
-            <div key={f} className="surface-card rise rounded-3xl px-9 py-8" style={{ ["--d" as string]: 3 + i }}>
+            <div key={f.t} className="surface-card rise rounded-3xl px-9 py-8" style={{ ["--d" as string]: 3 + i }}>
               <div className="flex items-center justify-between gap-6">
-                <span className="slide-body font-medium">{f}</span>
-                <span className="slide-chrome">
-                  <Placeholder>% — להשלים</Placeholder>
-                </span>
+                <span className="slide-body font-medium">{f.t}</span>
+                <span className="slide-chrome font-semibold tabular-nums text-signal">{f.pct}%</span>
               </div>
               <div className="mt-5 h-[8px] overflow-hidden rounded-full bg-muted">
-                <div className="bg-signal-gradient h-full rounded-full" style={{ width: `${70 - i * 12}%`, opacity: 0.35 }} />
+                <div className="bg-signal-gradient h-full rounded-full" style={{ width: `${(f.pct / 40) * 100}%`, opacity: 0.85 }} />
               </div>
             </div>
           ))}
