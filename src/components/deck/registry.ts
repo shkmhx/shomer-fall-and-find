@@ -9,6 +9,7 @@ import {
   RoadmapSlide,
 } from "./slides-business";
 import { VideoSlide } from "./slides-closing";
+import { TeamSlide } from "./slides-team";
 import { CompetitorsSlide, TechSlide } from "./slides-research";
 
 export type SlideDef = { id: string; title: string; Component: ComponentType };
@@ -26,4 +27,5 @@ export const slides: SlideDef[] = [
   { id: "roadmap", title: "קודם מוכיחים בפיילוט, אחר כך מתרחבים", Component: RoadmapSlide },
   { id: "ask", title: "ההשקעה הבאה: מוצר ופיילוט", Component: AskSlide },
   { id: "video", title: "שומר — לא נשארים לבד ברגע האמת", Component: VideoSlide },
+  { id: "team", title: "ארבעה אנשים, ארבעה תפקידים — רעיון אחד", Component: TeamSlide },
 ];
