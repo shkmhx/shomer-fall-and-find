@@ -81,7 +81,7 @@ export function RevenueSlide() {
   const streams = [
     { n: "01", title: "מכירת חומרה", kind: "חד-פעמית", text: "השעון עצמו — נרכש על ידי המשפחה או הגוף המממן.", price: "מחיר ליחידה — להשלים" },
     { n: "02", title: "מנוי חודשי", kind: "הכנסה חוזרת", text: "חיבור eSIM, אפליקציית ניטור ומוקד חירום 24/7.", price: "₪ לחודש — להשלים" },
-    { n: "03", title: "חוזים מוסדיים", kind: "B2B2C", text: "קופות חולים וגופי בריאות מממנים למבוטחים בסיכון.", price: "מחיר למבוטח — להשלים" },
+    { n: "03", title: "חוזים מוסדיים", kind: "B2B2C", text: "מסלול מוצע למימון דרך קופות חולים וגופי בריאות.", price: "מחיר למבוטח — להשלים" },
   ];
   const unit = ["עלות ייצור ליחידה", "מרווח גולמי", "LTV ללקוח", "עלות גיוס לקוח (CAC)"];
   return (
@@ -91,7 +91,7 @@ export function RevenueSlide() {
           <Kicker>המודל העסקי</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          חומרה פעם אחת. <span className="text-signal-gradient">ערך כל חודש.</span>
+          מכירת שעון + <span className="text-signal-gradient">הכנסה חודשית חוזרת.</span>
         </h2>
         <div className="mt-14 grid grid-cols-3 gap-8">
           {streams.map((s, i) => (
@@ -214,10 +214,10 @@ export function MarketSlide() {
           <Kicker>גודל השוק</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          שוק שגדל <span className="text-signal-gradient">כל שנה.</span>
+          280 אלף גרים לבד — <span className="text-signal-gradient">כאן מתחילים.</span>
         </h2>
         <p className="slide-body-lg rise mt-6 text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          אוכלוסיית בני 65+ בישראל, במיליונים:
+          קהל היעד הראשוני בתוך אוכלוסיית בני 65+ הצומחת בישראל:
         </p>
         <div className="rise mt-10 flex h-[330px] items-end gap-10" style={{ ["--d" as string]: 3 }}>
           {growth.map((g, i) => (
@@ -272,7 +272,7 @@ export function MarketSlide() {
 /* 13 — Go to market */
 export function RoadmapSlide() {
   const phases: { icon: ReactNode; title: string; text: string; tag: string }[] = [
-    { icon: <Hospital size={36} />, title: "פיילוט קליני", text: "פיילוט עם קופת חולים מובילה למדידת זמני תגובה וחיסכון באשפוזים.", tag: "שלב 1" },
+    { icon: <Hospital size={36} />, title: "פיילוט קליני", text: "גיוס שותף בקופה ובדיקת זיהוי נפילות, זמני תגובה והתראות שווא.", tag: "שלב 1" },
     { icon: <Users size={36} />, title: "השקה למשפחות", text: "מכירה ישירה לילדים המטפלים — אונליין ובשיתופי פעולה.", tag: "שלב 2" },
     { icon: <Handshake size={36} />, title: "חוזים מוסדיים", text: "הרחבה לקופות, לדיור מוגן ולגופי רווחה ובריאות.", tag: "שלב 3" },
     { icon: <Rocket size={36} />, title: "התרחבות בינלאומית", text: "יציאה לשווקים עם אוכלוסייה מזדקנת.", tag: "שלב 4" },
@@ -284,7 +284,7 @@ export function RoadmapSlide() {
           <Kicker>מפת דרכים</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          מהוכחת ערך — <span className="text-signal-gradient">לסטנדרט לאומי.</span>
+          קודם מוכיחים בפיילוט. <span className="text-signal-gradient">אחר כך מתרחבים.</span>
         </h2>
         <div className="relative mt-24">
           <div className="absolute inset-x-0 top-[40px] h-[3px] rounded-full bg-gradient-to-l from-signal to-safe opacity-50" />
@@ -326,12 +326,12 @@ export function AskSlide() {
           <Kicker>ההזדמנות</Kicker>
         </div>
         <h2 className="slide-title-lg rise mt-8" style={{ ["--d" as string]: 1 }}>
-          להיות שם
+          ההשקעה הבאה:
           <br />
-          <span className="text-signal-gradient">ברגע שהכי חשוב.</span>
+          <span className="text-signal-gradient">מוצר ופיילוט.</span>
         </h2>
         <p className="slide-body-lg rise mt-10 text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          אנחנו מגייסים כדי להביא את שומר לפרק כף היד של כל אדם מבוגר שגר לבד.
+          אנחנו מחפשים השקעה ושותף לפיילוט — כדי להשלים את המוצר ולהוכיח את ערכו בשטח.
         </p>
         <div className="surface-card glow-signal rise mt-12 inline-flex flex-col rounded-[32px] px-12 py-10" style={{ ["--d" as string]: 3 }}>
           <span className="slide-kicker text-muted-foreground">סבב גיוס</span>

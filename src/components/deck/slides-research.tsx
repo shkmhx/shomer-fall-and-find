@@ -19,7 +19,7 @@ export function CompetitorsSlide() {
           <Kicker>מתחרים ישירים בישראל</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          המוצרים קיימים. <span className="text-signal-gradient">החיבור לקופות — לא.</span>
+          הבידול המתוכנן: <span className="text-signal-gradient">חיבור לקופות החולים.</span>
         </h2>
         <div className="surface-card rise mt-12 overflow-hidden rounded-[32px]" style={{ ["--d" as string]: 2 }}>
           <div className="grid grid-cols-[260px_repeat(4,1fr)] border-b border-border">
@@ -69,7 +69,7 @@ export function TechSlide() {
           <Kicker tone="safe">מה יש בפנים</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          כמה חיישנים יחד — <span className="text-signal-gradient">פחות התראות שווא.</span>
+          שילוב חיישנים — <span className="text-signal-gradient">לא רק זיהוי מכה.</span>
         </h2>
         <div className="mt-12 grid grid-cols-4 gap-6">
           {SENSORS.map((s, i) => (
@@ -81,7 +81,7 @@ export function TechSlide() {
           ))}
         </div>
         <p className="slide-caption rise mt-8 text-foreground/80" style={{ ["--d" as string]: 6 }}>
-          מחקרים מראים שמד תאוצה וג׳ירוסקופ יחד מזהים נפילות טוב יותר ממד תאוצה לבד, וברומטר עוזר לזהות ירידת גובה.
+          המטרה: להבדיל נפילה מתנועה רגילה. המחקרים תומכים בשילוב חיישנים; ביצועי שומר דורשים אימות בפיילוט.
         </p>
         <div className="mt-4">
           <Source>CareFall (UAM, 2023); ICMLCA 2025; UNSW 2022; Sensors 25(17) 2025.</Source>

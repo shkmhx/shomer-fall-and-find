@@ -41,7 +41,7 @@ export function VideoSlide() {
           <Kicker>ענוד ושכח · שקט נפשי למשפחות</Kicker>
         </div>
         <h2 className="slide-title rise mt-5" style={{ ["--d" as string]: 1 }}>
-          שומר <span className="text-signal-gradient">בפעולה.</span>
+          שומר — <span className="text-signal-gradient">לא נשארים לבד ברגע האמת.</span>
         </h2>
       </div>
       <div
@@ -70,7 +70,7 @@ export function VideoSlide() {
         )}
       </div>
       <p className="slide-caption rise absolute inset-x-[110px] top-[940px] text-center text-foreground/80" style={{ ["--d" as string]: 3 }}>
-        הצטרפו אלינו לקידום הפיילוט ולהבאת שומר לשוק.
+        הצטרפו לפיילוט: בואו נבחן את שומר ברגעים שבהם אי אפשר לבקש עזרה.
       </p>
     </SlideLayout>
   );

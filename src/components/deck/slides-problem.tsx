@@ -41,7 +41,7 @@ export function CoverSlide() {
           שומר<span className="text-signal">.</span>
         </h1>
         <p className="slide-subtitle rise mt-8 text-foreground/90" style={{ ["--d" as string]: 3 }}>
-          שעון המצוקה החכם
+          שעון מצוקה חכם לאנשים מבוגרים
           <br />
           שמזהה נפילה ומזעיק עזרה —
           <br />
@@ -56,7 +56,7 @@ export function CoverSlide() {
         </div>
       </div>
       <p className="slide-footer absolute bottom-[56px] start-[120px] z-10 text-muted-foreground">
-        ענוד ושכח. הגנה אקטיבית 24/7 לכל אדם מבוגר.
+        ענוד ושכח — קריאת מצוקה שאינה תלויה ביכולת ללחוץ.
       </p>
     </SlideLayout>
   );

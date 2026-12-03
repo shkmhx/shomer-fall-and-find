@@ -51,10 +51,10 @@ export function RevealSlide() {
           <Kicker>הפתרון שלנו</Kicker>
         </div>
         <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
-          הכירו את <span className="text-signal-gradient">שומר.</span>
+          שומר — <span className="text-signal-gradient">עזרה על היד.</span>
         </h2>
         <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
-          שעון מצוקה חכם, מעוצב וקל משקל — שנבנה במיוחד עבור אנשים מבוגרים.
+          זיהוי נפילה וקריאה אוטומטית בשעון קל משקל — בלי תלות בטלפון נייד.
         </p>
       </div>
       <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
@@ -81,7 +81,7 @@ export function FlowSlide() {
     { icon: <Vibrate size={44} />, title: "בדיקה", text: "השעון מתריע על פרק כף היד ומחכה לתגובה.", tone: "signal" },
     { icon: <BellRing size={44} />, title: "קריאה אוטומטית", text: "אין תגובה? קריאת המצוקה יוצאת לבד — גם בחוסר הכרה.", tone: "signal" },
     { icon: <PhoneCall size={44} />, title: "שיחה קולית", text: "שיחה דו-כיוונית מהרמקול המובנה, ישירות למוקד או למשפחה.", tone: "safe" },
-    { icon: <HeartHandshake size={44} />, title: "עזרה בדרך", text: "המשפחה מקבלת התראה באפליקציה. זמן תגובה של דקות.", tone: "safe" },
+    { icon: <HeartHandshake size={44} />, title: "עדכון המשפחה", text: "התראה באפליקציה מאפשרת למשפחה לפעול ולהזעיק עזרה.", tone: "safe" },
   ];
   return (
     <SlideLayout section="פרק 02 · הפתרון">
@@ -90,7 +90,7 @@ export function FlowSlide() {
           <Kicker>איך זה עובד</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          מנפילה לעזרה — <span className="text-signal-gradient">אוטומטית.</span>
+          אין תגובה? <span className="text-signal-gradient">השעון קורא לעזרה.</span>
         </h2>
         <div className="relative mt-20">
           <div className="absolute inset-x-[150px] top-[58px] h-[3px] rounded-full bg-gradient-to-l from-signal via-signal to-safe opacity-60" />
@@ -116,7 +116,7 @@ export function FlowSlide() {
         <div className="surface-card rise mt-16 flex items-center justify-center gap-5 rounded-full px-10 py-6" style={{ ["--d" as string]: 8 }}>
           <Watch size={34} className="text-signal" />
           <p className="slide-body">
-            כל התהליך מתרחש <span className="font-bold text-signal">בלי שהאדם המבוגר צריך לעשות דבר.</span>
+            קריאת המצוקה יוצאת <span className="font-bold text-signal">גם כשאי אפשר ללחוץ על SOS.</span>
           </p>
         </div>
       </div>
