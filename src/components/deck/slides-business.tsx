@@ -271,17 +271,41 @@ export function MarketSlide() {
 
 /* 13 — Go to market */
 export function RoadmapSlide() {
-  const phases: { icon: ReactNode; title: string; text: string; tag: string }[] = [
-    { icon: <Hospital size={36} />, title: "פיילוט קליני", text: "גיוס שותף בקופה ובדיקת זיהוי נפילות, זמני תגובה והתראות שווא.", tag: "שלב 1" },
-    { icon: <Users size={36} />, title: "השקה למשפחות", text: "מכירה ישירה לילדים המטפלים — אונליין ובשיתופי פעולה.", tag: "שלב 2" },
-    { icon: <Handshake size={36} />, title: "חוזים מוסדיים", text: "הרחבה לקופות, לדיור מוגן ולגופי רווחה ובריאות.", tag: "שלב 3" },
-    { icon: <Rocket size={36} />, title: "התרחבות בינלאומית", text: "יציאה לשווקים עם אוכלוסייה מזדקנת.", tag: "שלב 4" },
+  const phases: { icon: ReactNode; title: string; text: string; tag: string; when: string }[] = [
+    {
+      icon: <Hospital size={36} />,
+      title: "פיילוט קליני",
+      when: "רבעון 2–3 · חודשים 3–9",
+      text: "גיוס שותף בקופה, הרצת הפיילוט ואיסוף נתוני דיוק, זמני תגובה והתראות שווא.",
+      tag: "שלב 1",
+    },
+    {
+      icon: <Users size={36} />,
+      title: "השקה למשפחות",
+      when: "רבעון 4 · חודשים 9–12",
+      text: "כניסה למכירה ישירה אונליין ודרך שותפויות, על בסיס התוצאות מהפיילוט.",
+      tag: "שלב 2",
+    },
+    {
+      icon: <Handshake size={36} />,
+      title: "חוזים מוסדיים",
+      when: "חודשים 12–18",
+      text: "מעבר מהוכחת היתכנות להסכמים מסחריים עם קופות חולים, דיור מוגן וגופי רווחה ובריאות.",
+      tag: "שלב 3",
+    },
+    {
+      icon: <Rocket size={36} />,
+      title: "התרחבות בינלאומית",
+      when: "שנה 2+ · חודש 18 ואילך",
+      text: "כניסה לשווקים בחו״ל עם אוכלוסייה מזדקנת, לאחר שהמודל הוכח בשטח בישראל.",
+      tag: "שלב 4",
+    },
   ];
   return (
     <SlideLayout section="פרק 05 · אסטרטגיה">
       <div className="absolute inset-x-[110px] top-[170px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
-          <Kicker>מפת דרכים</Kicker>
+          <Kicker>מפת דרכים · יעדי זמן מומלצים</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
           קודם מוכיחים בפיילוט. <span className="text-signal-gradient">אחר כך מתרחבים.</span>
@@ -294,13 +318,14 @@ export function RoadmapSlide() {
                 <span className="relative z-10 flex h-[82px] w-[82px] items-center justify-center rounded-full border-2 border-signal/60 bg-ink text-signal">
                   {p.icon}
                 </span>
-                <div className="surface-card mt-8 min-h-[420px] rounded-3xl p-9">
+                <div className="surface-card mt-8 min-h-[420px] rounded-3xl p-8">
                   <p className="slide-kicker text-signal">{p.tag}</p>
                   <h3 className="slide-card-title mt-4">{p.title}</h3>
-                  <p className="slide-body mt-4 text-foreground/75">{p.text}</p>
-                  <div className="slide-chrome mt-5">
-                    <Placeholder>יעד זמן — להשלים</Placeholder>
+                  <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-signal/45 bg-signal/10 px-5 py-3">
+                    <Clock size={20} className="text-signal" />
+                    <span className="slide-chrome font-semibold tabular-nums text-signal">{p.when}</span>
                   </div>
+                  <p className="slide-caption mt-5 text-foreground/75">{p.text}</p>
                 </div>
               </div>
             ))}
