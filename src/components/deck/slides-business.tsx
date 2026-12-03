@@ -219,13 +219,13 @@ export function MarketSlide() {
         <p className="slide-body-lg rise mt-6 text-foreground/80" style={{ ["--d" as string]: 2 }}>
           קהל היעד הראשוני בתוך אוכלוסיית בני 65+ הצומחת בישראל:
         </p>
-        <div className="rise mt-10 flex h-[330px] items-end gap-10" style={{ ["--d" as string]: 3 }}>
+        <div className="rise mt-10 flex h-[250px] items-end gap-10" style={{ ["--d" as string]: 3 }}>
           {growth.map((g, i) => (
             <div key={g.y} className="flex flex-1 flex-col items-center gap-4">
               <span className="slide-card-title tabular-nums">{g.v.toFixed(3)}</span>
               <div
                 className={i === growth.length - 1 ? "bg-signal-gradient glow-signal w-full rounded-t-2xl" : "w-full rounded-t-2xl bg-secondary"}
-                style={{ height: `${((g.v - 0.9) / (max - 0.9)) * 230}px` }}
+                style={{ height: `${((g.v - 0.9) / (max - 0.9)) * 160}px` }}
               />
               <span className="slide-caption text-muted-foreground">{g.y}</span>
             </div>
