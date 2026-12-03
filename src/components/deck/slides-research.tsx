@@ -1,5 +1,6 @@
 import { Activity, Battery, Compass, Cpu, Gauge, HeartPulse, Mic, Radio } from "lucide-react";
 import { Kicker, SlideLayout, Source } from "./SlideLayout";
+import techDiagram from "@/assets/tech-diagram.png.asset.json";
 
 const COLS = ["Watch-Me Power", "Watch-Me Classic", "SafeMe (יוסי אמבולנס)", "שומר"];
 const ROWS: { label: string; v: string[] }[] = [
@@ -64,29 +65,41 @@ const SENSORS = [
 export function TechSlide() {
   return (
     <SlideLayout section="פרק 03 · טכנולוגיה" bg="flip">
-      <div className="absolute inset-x-[110px] top-[160px]">
+      <div className="absolute inset-x-[110px] top-[150px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker tone="safe">מה יש בפנים</Kicker>
         </div>
-        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+        <h2 className="slide-title rise mt-5" style={{ ["--d" as string]: 1 }}>
           שילוב חיישנים — <span className="text-signal-gradient">לא רק זיהוי מכה.</span>
         </h2>
-        <div className="mt-12 grid grid-cols-4 gap-6">
-          {SENSORS.map((s, i) => (
-            <div key={s.t} className="surface-card rise rounded-3xl p-8" style={{ ["--d" as string]: 2 + (i % 4) }}>
-              <span className="text-safe">{s.icon}</span>
-              <h3 className="slide-card-title mt-5 text-[34px]">{s.t}</h3>
-              <p className="slide-caption mt-3 text-foreground/75">{s.d}</p>
-            </div>
-          ))}
-        </div>
-        <p className="slide-caption rise mt-8 text-foreground/80" style={{ ["--d" as string]: 6 }}>
+      </div>
+
+      <div className="absolute start-[110px] top-[330px] w-[960px]">
+        <img
+          src={techDiagram.url}
+          alt="שרטוט פירוק של השעון: מסך, מעטפת אטומה, eSIM, חיישני תנועה ודופק וסוללה — לצד אפליקציית הנלווי עם מפת מיקום וקריאת חירום"
+          className="rise w-full rounded-[28px] border border-border/70"
+          style={{ ["--d" as string]: 2 }}
+        />
+        <p className="slide-caption rise mt-6 text-foreground/80" style={{ ["--d" as string]: 3 }}>
           המטרה: להבדיל נפילה מתנועה רגילה. המחקרים תומכים בשילוב חיישנים; ביצועי שומר דורשים אימות בפיילוט.
         </p>
-        <div className="mt-4">
+        <div className="rise mt-3" style={{ ["--d" as string]: 4 }}>
           <Source>CareFall (UAM, 2023); ICMLCA 2025; UNSW 2022; Sensors 25(17) 2025.</Source>
         </div>
       </div>
+
+      <ul className="absolute end-[110px] top-[344px] w-[700px] space-y-[18px]">
+        {SENSORS.map((s, i) => (
+          <li key={s.t} className="rise flex items-start gap-5" style={{ ["--d" as string]: 3 + i }}>
+            <span className="shrink-0 text-safe">{s.icon}</span>
+            <span className="slide-caption text-foreground/85">
+              <span className="font-bold text-foreground">{s.t}</span>
+              <span className="text-muted-foreground"> — {s.d}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </SlideLayout>
   );
 }
