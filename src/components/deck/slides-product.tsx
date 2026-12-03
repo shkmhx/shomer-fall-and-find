@@ -45,7 +45,7 @@ export function RevealSlide() {
     { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
   return (
-    <SlideLayout section="פרק 03 · הפתרון" bg="none">
+    <SlideLayout section="פרק 02 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
           <Kicker>הפתרון שלנו</Kicker>
@@ -84,7 +84,7 @@ export function FlowSlide() {
     { icon: <HeartHandshake size={44} />, title: "עזרה בדרך", text: "המשפחה מקבלת התראה באפליקציה. זמן תגובה של דקות.", tone: "safe" },
   ];
   return (
-    <SlideLayout section="פרק 03 · הפתרון">
+    <SlideLayout section="פרק 02 · הפתרון">
       <div className="absolute inset-x-[110px] top-[170px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>איך זה עובד</Kicker>
@@ -144,7 +144,7 @@ export function PillarsSlide() {
     },
   ];
   return (
-    <SlideLayout section="פרק 03 · הפתרון" bg="none">
+    <SlideLayout section="פרק 02 · הפתרון" bg="none">
       <div className="absolute inset-y-0 end-0 w-[760px] overflow-hidden">
         <img src={wristWater} alt="שעון שומר על יד תחת מים" className="reveal-zoom h-full w-full object-cover object-[40%_center]" />
         <div className="fade-start absolute inset-0" />
