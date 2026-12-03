@@ -291,6 +291,16 @@
   background: var(--gradient-fade-up);
 }
 
+/* Feather the diagram into the slide instead of framing it as a card. */
+.tech-diagram-integrated {
+  aspect-ratio: 1408 / 768;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 12%, black 86%, transparent);
+  mask-composite: intersect;
+}
+
 .placeholder-chip {
   display: inline-flex;
   align-items: center;

@@ -78,7 +78,7 @@ export function TechSlide() {
         <img
           src={techDiagram.url}
           alt="שרטוט פירוק של השעון: מסך, מעטפת אטומה, eSIM, חיישני תנועה ודופק וסוללה — לצד אפליקציית הנלווי עם מפת מיקום וקריאת חירום"
-          className="rise w-full rounded-[28px] border border-border/70"
+          className="rise tech-diagram-integrated w-full"
           style={{ ["--d" as string]: 2 }}
         />
         <p className="slide-caption rise mt-6 text-foreground/80" style={{ ["--d" as string]: 3 }}>
