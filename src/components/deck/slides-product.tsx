@@ -16,7 +16,7 @@ import { Kicker, SlideLayout } from "./SlideLayout";
 import watchHero from "@/assets/watch-hero.jpg";
 import wristWater from "@/assets/wrist-water.jpg";
 
-type CalloutDef = { icon: ReactNode; title: string; text: string };
+type CalloutDef = { icon: ReactNode; title: string; text: string; problem?: string };
 function Callout({ c, i }: { c: CalloutDef; i: number }) {
   return (
     <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
@@ -24,6 +24,7 @@ function Callout({ c, i }: { c: CalloutDef; i: number }) {
         {c.icon}
       </span>
       <div>
+        {c.problem && <p className="slide-footer mb-1 text-signal">הבעיה: {c.problem}</p>}
         <p className="slide-card-title text-[32px]">{c.title}</p>
         <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
       </div>
@@ -34,13 +35,13 @@ function Callout({ c, i }: { c: CalloutDef; i: number }) {
 
 /* 06 — Product reveal */
 export function RevealSlide() {
-  const left: { icon: ReactNode; title: string; text: string }[] = [
-    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד" },
-    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "עמיד למים, אדים וזעזועים" },
-    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "בלי טעינה יומית" },
+  const left: CalloutDef[] = [
+    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד", problem: "הטלפון נשאר על הטעינה" },
+    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "נשאר על היד גם במקלחת", problem: "הלחצן מוסר לפני המקלחת" },
+    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "לא מורידים לטעינה בלילה", problem: "מורידים בשינה" },
   ];
-  const right: { icon: ReactNode; title: string; text: string }[] = [
-    { icon: <Activity size={32} />, title: "חיישנים מתקדמים", text: "מזהים החלקה, נפילה ואובדן תנועה" },
+  const right: CalloutDef[] = [
+    { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קורא לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
     { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
     { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
@@ -60,12 +61,12 @@ export function RevealSlide() {
       <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
         <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover" />
       </div>
-      <div className="absolute start-[110px] top-[470px] flex w-[470px] flex-col gap-6">
+      <div className="absolute start-[110px] top-[450px] flex w-[470px] flex-col gap-5">
         {right.map((c, i) => (
           <Callout key={c.title} c={c} i={i} />
         ))}
       </div>
-      <div className="absolute end-[110px] top-[470px] flex w-[470px] flex-col gap-6">
+      <div className="absolute end-[110px] top-[450px] flex w-[470px] flex-col gap-5">
         {left.map((c, i) => (
           <Callout key={c.title} c={c} i={i + 3} />
         ))}
