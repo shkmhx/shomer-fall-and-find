@@ -19,14 +19,14 @@ import wristWater from "@/assets/wrist-water.jpg";
 type CalloutDef = { icon: ReactNode; title: string; text: string; problem?: string };
 function Callout({ c, i }: { c: CalloutDef; i: number }) {
   return (
-    <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
+    <div className="surface-card rise flex h-[154px] items-center gap-4 rounded-3xl px-6 py-5" style={{ ["--d" as string]: 3 + i }}>
       <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl text-signal">
         {c.icon}
       </span>
-      <div>
+      <div className="min-w-0">
         {c.problem && <p className="slide-footer mb-1 text-signal">הבעיה: {c.problem}</p>}
-        <p className="slide-card-title text-[32px]">{c.title}</p>
-        <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
+        <h3 className="slide-card-title" style={{ fontSize: 30, lineHeight: 1.4 }}>{c.title}</h3>
+        <p className="slide-caption mt-1 text-muted-foreground" style={{ lineHeight: 1.5 }}>{c.text}</p>
       </div>
     </div>
   );
@@ -36,41 +36,47 @@ function Callout({ c, i }: { c: CalloutDef; i: number }) {
 /* 06 — Product reveal */
 export function RevealSlide() {
   const left: CalloutDef[] = [
-    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד", problem: "הטלפון נשאר על הטעינה" },
-    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "נשאר על היד גם במקלחת", problem: "הלחצן מוסר לפני המקלחת" },
-    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "לא מורידים לטעינה בלילה", problem: "מורידים בשינה" },
+    { icon: <Radio size={32} />, title: "עצמאות מלאה עם eSIM", text: "קריאת מצוקה ללא תלות בטלפון" },
+    { icon: <Droplets size={32} />, title: "נשאר על היד גם במקלחת", text: "עמידות למים בתקן IP68 / 5ATM" },
+    { icon: <BatteryFull size={32} />, title: "שבועות בלי שגרת טעינה", text: "סוללה ארוכה, גם לשעות הלילה" },
   ];
   const right: CalloutDef[] = [
-    { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קורא לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
-    { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
-    { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
+    { icon: <Activity size={32} />, title: "זיהוי נפילה אוטומטי", text: "קורא לעזרה גם כשאין תגובה או הכרה" },
+    { icon: <Volume2 size={32} />, title: "שיחה קולית דו-כיוונית", text: "קשר ישיר עם המוקד או המשפחה" },
+    { icon: <Siren size={32} />, title: "עזרה בלחיצת SOS", text: "לחצן פיזי לקריאת מצוקה ידנית" },
   ];
   return (
     <SlideLayout section="פרק 02 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
-          <Kicker>הפתרון שלנו</Kicker>
+          <Kicker>הפתרון שלנו · היכולות שעל היד</Kicker>
         </div>
         <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
           שומר — <span className="text-signal-gradient">עזרה על היד.</span>
         </h2>
         <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
-          זיהוי נפילה וקריאה אוטומטית בשעון קל משקל — בלי תלות בטלפון נייד.
+          מזיהוי לקריאת עזרה — היכולות שמאפשרות את התהליך, בשעון אחד שנשאר על היד.
         </p>
       </div>
-      <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
+      <div className="absolute left-1/2 top-[440px] h-[560px] w-[640px] -translate-x-1/2 overflow-hidden rounded-[40px]">
         <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover" />
       </div>
-      <div className="absolute start-[110px] top-[450px] flex w-[470px] flex-col gap-5">
+      <section aria-label="עזרה בזמן אמת" className="absolute start-[90px] top-[420px] w-[510px]">
+        <h3 className="slide-card-title mb-5 text-center text-signal" style={{ lineHeight: 1.4 }}>עזרה בזמן אמת</h3>
+        <div className="flex flex-col gap-4">
         {right.map((c, i) => (
           <Callout key={c.title} c={c} i={i} />
         ))}
-      </div>
-      <div className="absolute end-[110px] top-[450px] flex w-[470px] flex-col gap-5">
+        </div>
+      </section>
+      <section aria-label="חופש בשימוש היומיומי" className="absolute end-[90px] top-[420px] w-[510px]">
+        <h3 className="slide-card-title mb-5 text-center text-safe" style={{ lineHeight: 1.4 }}>חופש בשימוש היומיומי</h3>
+        <div className="flex flex-col gap-4">
         {left.map((c, i) => (
           <Callout key={c.title} c={c} i={i + 3} />
         ))}
-      </div>
+        </div>
+      </section>
     </SlideLayout>
   );
 }
