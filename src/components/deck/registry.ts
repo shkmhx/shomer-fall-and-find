@@ -5,7 +5,6 @@ import {
   AskSlide,
   HealthFundsSlide,
   MarketSlide,
-  RevenueSlide,
   RoadmapSlide,
 } from "./slides-business";
 import { VideoSlide } from "./slides-closing";
@@ -21,7 +20,6 @@ export const slides: SlideDef[] = [
   { id: "flow", title: "אין תגובה? השעון קורא לעזרה", Component: FlowSlide },
   { id: "tech", title: "שילוב חיישנים — לא רק זיהוי מכה", Component: TechSlide },
   { id: "competitors", title: "הבידול המתוכנן: חיבור לקופות החולים", Component: CompetitorsSlide },
-  { id: "revenue", title: "מכירת שעון והכנסה חודשית חוזרת", Component: RevenueSlide },
   { id: "market", title: "280 אלף גרים לבד — כאן מתחילים", Component: MarketSlide },
   { id: "health-funds", title: "הערך לקופות החולים", Component: HealthFundsSlide },
   { id: "roadmap", title: "קודם מוכיחים בפיילוט, אחר כך מתרחבים", Component: RoadmapSlide },

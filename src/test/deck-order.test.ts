@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import { slides } from "@/components/deck/registry";
 
 describe("Investor presentation sequence", () => {
-  it("keeps the presentation to 13 slides", () => {
-    expect(slides).toHaveLength(13);
+  it("keeps 12 slides after removing the business model", () => {
+    expect(slides).toHaveLength(12);
+  });
+
+  it("removes the business-model slide from the presentation", () => {
+    expect(slides.some((slide) => slide.id === "revenue")).toBe(false);
   });
 
   it("starts with the product cover and ends with the team", () => {
