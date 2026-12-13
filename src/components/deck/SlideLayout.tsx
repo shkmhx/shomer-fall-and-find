@@ -23,12 +23,14 @@ export function SlideLayout({
   className,
   chrome = true,
   bg = "ink",
+  footerText = "ענוד ושכח · מצגת למשקיעים",
 }: {
   children: ReactNode;
   section?: string;
   className?: string;
   chrome?: boolean;
   bg?: "ink" | "flip" | "none";
+  footerText?: string;
 }) {
   const { index, total } = useContext(SlideMetaContext);
   return (
@@ -51,7 +53,7 @@ export function SlideLayout({
             )}
           </div>
           <div className="pointer-events-none absolute inset-x-[110px] bottom-[48px] z-20 flex items-center justify-between text-muted-foreground">
-            <span className="slide-footer">ענוד ושכח · מצגת למשקיעים</span>
+            <span className="slide-footer">{footerText}</span>
             <span className="slide-page font-medium tabular-nums">
               {String(index + 1).padStart(2, "0")}
               <span className="mx-2 opacity-40">/</span>

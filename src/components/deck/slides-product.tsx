@@ -85,16 +85,16 @@ export function FlowSlide() {
     { icon: <HeartHandshake size={44} />, title: "עדכון המשפחה", text: "התראה באפליקציה מאפשרת למשפחה לפעול ולהזעיק עזרה.", tone: "safe" },
   ];
   return (
-    <SlideLayout section="פרק 02 · הפתרון">
+    <SlideLayout section="פרק 02 - הפתרון" bg="none" footerText="ענוד ושכח - מצגת למשקיעים">
       <div className="absolute inset-x-[110px] top-[170px]">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>איך זה עובד</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          אין תגובה? <span className="text-signal-gradient">השעון קורא לעזרה.</span>
+          אין תגובה? <span className="text-signal">השעון קורא לעזרה.</span>
         </h2>
         <div className="relative mt-20">
-          <div className="absolute inset-x-[150px] top-[58px] h-[3px] rounded-full bg-gradient-to-l from-signal via-signal to-safe opacity-60" />
+          <div className="absolute inset-x-[150px] top-[58px] h-[3px] rounded-full bg-linear-to-l from-signal via-signal to-safe opacity-70" />
           <div className="grid grid-cols-5 gap-8">
             {steps.map((s, i) => (
               <div key={s.title} className="rise flex flex-col items-center text-center" style={{ ["--d" as string]: 2 + i }}>
@@ -109,15 +109,15 @@ export function FlowSlide() {
                 </span>
                 <span className="slide-chrome mt-6 font-semibold tabular-nums text-muted-foreground">0{i + 1}</span>
                 <h3 className="slide-card-title mt-2">{s.title}</h3>
-                <p className="slide-caption mt-4 text-foreground/75">{s.text}</p>
+                <p className="slide-body mt-4 text-foreground/90">{s.text}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="surface-card rise mt-16 flex items-center justify-center gap-5 rounded-full px-10 py-6" style={{ ["--d" as string]: 8 }}>
-          <Watch size={34} className="text-signal" />
-          <p className="slide-body">
-            קריאת המצוקה יוצאת <span className="font-bold text-signal">גם כשאי אפשר ללחוץ על SOS.</span>
+        <div className="rise mt-16 flex items-center justify-center gap-6 rounded-3xl border-2 border-signal/60 bg-ink-deep px-10 py-8" style={{ ["--d" as string]: 8 }}>
+          <Watch size={44} className="shrink-0 text-signal" />
+          <p className="slide-body-lg font-medium">
+            קריאת המצוקה יוצאת <span className="font-bold text-signal">גם כשאין יכולת ללחוץ על SOS.</span>
           </p>
         </div>
       </div>
