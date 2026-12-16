@@ -169,9 +169,9 @@ export function MomentsSlide() {
 /* 04 — The fall is only the beginning */
 export function AftermathSlide() {
   const reasons = [
-    { icon: <Smartphone size={36} />, text: "הטלפון הנייד נשאר על הטעינה בסלון." },
-    { icon: <BellOff size={36} />, text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
-    { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
+    { icon: <Smartphone size={36} />, title: "הטלפון לא בהישג יד", text: "הטלפון הנייד נשאר על הטעינה בסלון." },
+    { icon: <BellOff size={36} />, title: "הלחצן לא על הגוף", text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
+    { icon: <UserX size={36} />, title: "אין יכולת ללחוץ", text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
   ];
   const stats = [
     { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
@@ -180,37 +180,49 @@ export function AftermathSlide() {
   ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
-      <img src={sceneNight} alt="מסדרון חשוך בלילה" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-45" />
+      <img src={sceneNight} alt="מסדרון חשוך בלילה" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-20" />
       <div className="fade-start absolute inset-0" />
-      <div className="absolute start-[110px] top-[180px] z-10 w-[980px]">
+      <div className="absolute inset-x-[110px] top-[160px] z-10">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>הבעיה האמיתית</Kicker>
         </div>
-        <h2 className="slide-title-lg rise mt-8" style={{ ["--d" as string]: 1 }}>
-          הנפילה היא רק <span className="text-signal-gradient">ההתחלה.</span>
+        <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
+          הנפילה היא רק <span className="text-signal">ההתחלה.</span>
         </h2>
-        <p className="slide-body-lg rise mt-8 text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          מה שקובע הוא מה שקורה בדקות — ובשעות — שאחריה.
+        <p className="slide-body rise mt-5 text-foreground/90" style={{ ["--d" as string]: 2 }}>
+          אחרי נפילה, לא תמיד אפשר לבקש עזרה — והזמן על הרצפה מתארך.
         </p>
-        <ul className="mt-12 space-y-6">
+      </div>
+      <div className="absolute start-[110px] top-[370px] z-10 w-[1040px]">
+        <p className="slide-kicker mb-6 text-muted-foreground">למה קריאה ידנית לא תמיד מספיקה</p>
+        <ul className="space-y-5">
           {reasons.map((r, i) => (
-            <li key={r.text} className="rise flex items-center gap-6" style={{ ["--d" as string]: 3 + i }}>
+            <li key={r.text} className="surface-card rise flex min-h-[126px] items-center gap-6 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
               <span className="surface-signal flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full text-signal">
                 {r.icon}
               </span>
-              <span className="slide-body">{r.text}</span>
+              <div>
+                <h3 className="slide-card-title">{r.title}</h3>
+                <p className="slide-body mt-3 text-foreground/85">{r.text}</p>
+              </div>
             </li>
           ))}
         </ul>
+        <div className="rise mt-7 rounded-3xl border border-signal/50 bg-ink-deep px-8 py-6" style={{ ["--d" as string]: 6 }}>
+          <p className="slide-body-lg font-medium">צריך עזרה שמגיעה <span className="font-bold text-signal">גם בלי ללחוץ.</span></p>
+        </div>
       </div>
-      <div className="absolute end-[110px] top-[200px] z-10 flex w-[560px] flex-col gap-6">
+      <div className="absolute end-[110px] top-[370px] z-10 w-[560px]">
+        <p className="slide-kicker mb-6 text-muted-foreground">היקף הבעיה והשלכותיה</p>
+        <div className="flex flex-col gap-5">
         {stats.map((s, i) => (
-          <div key={s.value} className="surface-card rise rounded-3xl px-9 py-7" style={{ ["--d" as string]: 4 + i }}>
-            <p className="slide-stat-md text-signal">{s.value}</p>
+          <div key={s.value} className="surface-card rise rounded-3xl px-8 py-3" style={{ ["--d" as string]: 3 + i, ["--slide-stat-md" as string]: "60px" }}>
+            <p className="slide-stat-md text-signal"><bdi>{s.value}</bdi></p>
             <p className="slide-caption mt-3">{s.label}</p>
             <p className="slide-footer mt-2 text-muted-foreground">מקור: {s.src}</p>
           </div>
         ))}
+        </div>
       </div>
     </SlideLayout>
   );
