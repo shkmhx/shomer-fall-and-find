@@ -2,10 +2,13 @@ import {
   Activity,
   BatteryFull,
   BellRing,
+  Droplets,
   HeartHandshake,
   PhoneCall,
   Radio,
+  Siren,
   Vibrate,
+  Volume2,
   Watch,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -13,97 +16,60 @@ import { Kicker, SlideLayout } from "./SlideLayout";
 import watchHero from "@/assets/watch-hero.jpg";
 import wristWater from "@/assets/wrist-water.jpg";
 
-type CapabilityCardDef = {
-  badge: string;
-  title: string;
-  icon: ReactNode;
-  tone: "signal" | "safe" | "warm";
-  bullets: string[];
-  position: string;
-};
-
-function CapabilityCard({ card, index }: { card: CapabilityCardDef; index: number }) {
-  const tone = card.tone === "signal" ? "text-signal" : card.tone === "safe" ? "text-safe" : "text-chart-3";
-  const surface = card.tone === "signal" ? "surface-signal glow-signal" : card.tone === "safe" ? "surface-safe glow-safe" : "border border-chart-3/50 bg-chart-3/10";
+type CalloutDef = { icon: ReactNode; title: string; text: string; problem?: string };
+function Callout({ c, i }: { c: CalloutDef; i: number }) {
   return (
-    <section aria-label={card.title} className={`surface-card rise absolute top-[355px] h-[540px] w-[416px] rounded-[26px] px-7 py-6 ${card.position}`} style={{ ["--d" as string]: index + 2 }}>
-      <div className={`slide-badge mx-auto w-fit rounded-full border border-current/30 px-5 py-2 ${tone}`}>
-        {card.badge}
+    <div className="surface-card rise flex items-center gap-5 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
+      <span className="surface-signal flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl text-signal">
+        {c.icon}
+      </span>
+      <div>
+        {c.problem && <p className="slide-footer mb-1 text-signal">הבעיה: {c.problem}</p>}
+        <p className="slide-card-title text-[32px]">{c.title}</p>
+        <p className="slide-caption mt-1 text-muted-foreground">{c.text}</p>
       </div>
-      <div className={`mx-auto mt-7 flex h-[94px] w-[94px] items-center justify-center rounded-full ${surface} ${tone}`}>
-        {card.icon}
-      </div>
-      <h3 className="slide-card-title mt-6 text-center" style={{ lineHeight: 1.25 }}>{card.title}</h3>
-      <ul className="slide-body mt-5 space-y-3" style={{ fontSize: "var(--slide-capability-body)", lineHeight: 1.4 }}>
-        {card.bullets.map((bullet) => (
-          <li key={bullet} className="flex items-start gap-3">
-            <span aria-hidden="true" className={`mt-[14px] h-2 w-2 shrink-0 rounded-full bg-current ${tone}`} />
-            <span>{bullet}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    </div>
   );
 }
 
-/* 03 — Product capabilities */
+
+/* 06 — Product reveal */
 export function RevealSlide() {
-  const cards: CapabilityCardDef[] = [
-    {
-      badge: "01 | עזרה אוטומטית",
-      title: "זיהוי נפילה אוטומטי",
-      icon: <Activity size={48} />,
-      tone: "signal",
-      position: "right-[80px]",
-      bullets: [
-        "חיישני תנועה מזהים נפילה ובודקים תגובה.",
-        "קורא לעזרה גם כשאין תגובה או הכרה.",
-        "לחצן SOS פיזי לקריאה יזומה.",
-      ],
-    },
-    {
-      badge: "02 | עצמאות יומיומית",
-      title: "עזרה בלי תלות בטלפון",
-      icon: <Radio size={48} />,
-      tone: "safe",
-      position: "left-[526px]",
-      bullets: [
-        "eSIM מובנה — פועל בבית ובחוץ ללא סמארטפון.",
-        "IP68 / 5ATM — נשאר על היד גם במקלחת.",
-        "שיחה דו-כיוונית מהשעון למוקד או למשפחה.",
-      ],
-    },
-    {
-      badge: '03 | ענוד ושכח',
-      title: "שבועות בלי טעינה יומית",
-      icon: <BatteryFull size={48} />,
-      tone: "warm",
-      position: "left-[80px]",
-      bullets: [
-        "סוללה לשבועות, בלי שגרת טעינה בכל לילה.",
-        "ענידה רציפה — גם בשינה.",
-        "אפליקציה למשפחה עם עדכונים בזמן אמת.",
-      ],
-    },
+  const left: CalloutDef[] = [
+    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד", problem: "הטלפון נשאר על הטעינה" },
+    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "נשאר על היד גם במקלחת", problem: "הלחצן מוסר לפני המקלחת" },
+    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "לא מורידים לטעינה בלילה", problem: "מורידים בשינה" },
+  ];
+  const right: CalloutDef[] = [
+    { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קורא לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
+    { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
+    { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
   ];
   return (
-    <SlideLayout section="פרק 02 · הפתרון" bg="none" className="slide-capabilities">
-      <div className="absolute inset-x-[80px] top-[155px] text-center">
-        <h2 className="slide-title rise" style={{ ["--d" as string]: 0 }}>
-          שומר — <span className="text-signal">הגנה אוטומטית</span> שלא תלויה במשתמש.
+    <SlideLayout section="פרק 02 · הפתרון" bg="none">
+      <div className="absolute inset-x-0 top-[150px] text-center">
+        <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
+          <Kicker>הפתרון שלנו</Kicker>
+        </div>
+        <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
+          שומר — <span className="text-signal-gradient">עזרה על היד.</span>
         </h2>
-        <p className="slide-body-lg rise mt-5 text-muted-foreground" style={{ ["--d" as string]: 1 }}>
-          שעון עצמאי המזהה מצוקה ומזעיק עזרה — גם כשאין הכרה, אין טלפון ואין מי שיעזור.
+        <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
+          זיהוי נפילה וקריאה אוטומטית בשעון קל משקל — בלי תלות בטלפון נייד.
         </p>
       </div>
-      <div className="absolute left-[960px] top-[385px] h-[485px] w-[440px] overflow-hidden rounded-[40px]">
-        <img src={watchHero} alt="שעון שומר" width={640} height={560} fetchPriority="high" className="reveal-zoom h-full w-full object-cover mix-blend-lighten" />
+      <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
+        <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover" />
       </div>
-      {cards.map((card, index) => <CapabilityCard key={card.badge} card={card} index={index} />)}
-      <div className="surface-safe absolute inset-x-[80px] top-[930px] rounded-2xl border px-7 py-4 text-center">
-        <p className="slide-body" style={{ fontSize: "var(--slide-capability-body)" }}>
-          <span className="font-bold text-safe">התוצאה למשקיע:</span> פתרון קצה-לקצה שמעניק שקט נפשי רציף ומאפשר להזעיק עזרה גם ללא תגובת המשתמש.
-        </p>
+      <div className="absolute start-[110px] top-[450px] flex w-[470px] flex-col gap-5">
+        {right.map((c, i) => (
+          <Callout key={c.title} c={c} i={i} />
+        ))}
+      </div>
+      <div className="absolute end-[110px] top-[450px] flex w-[470px] flex-col gap-5">
+        {left.map((c, i) => (
+          <Callout key={c.title} c={c} i={i + 3} />
+        ))}
       </div>
     </SlideLayout>
   );

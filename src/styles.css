@@ -403,11 +403,3 @@
 .slide-content.slide-bg-solid {
   background: radial-gradient(42% 60% at 100% 0%, oklch(0.2 0.03 212) 0%, var(--ink-deep) 100%);
 }
-
-/* Reference-inspired product capability slide. */
-.slide-capabilities {
-  --slide-title: 80px;
-  --slide-body-lg: 36px;
-  --slide-card-title: 32px;
-  --slide-capability-body: 28px;
-}
