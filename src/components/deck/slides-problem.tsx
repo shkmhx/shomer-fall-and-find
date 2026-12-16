@@ -16,7 +16,6 @@ import { BrandMark, Kicker, SlideLayout, Source } from "./SlideLayout";
 import watchHero from "@/assets/watch-hero.jpg";
 import seniorWoman from "@/assets/senior-woman.jpg";
 import sceneBathroom from "@/assets/scene-bathroom.jpg";
-import sceneNight from "@/assets/scene-night.jpg";
 
 /* 01 — Cover */
 export function CoverSlide() {
@@ -174,14 +173,12 @@ export function AftermathSlide() {
     { icon: <UserX size={36} />, title: "אין יכולת ללחוץ", text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
   ];
   const stats = [
-    { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
-    { value: "שעה+", label: "שכיבה על הרצפה — סף זמן קריטי המשפיע על חומרת הפגיעה והצורך באשפוז", src: "Nursing Older People, 2025" },
-    { value: "8 ימים", label: "משך אשפוז ממוצע לבני 80+ לאחר נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
+    { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO · דו״ח עולמי, 2007", url: "https://www.who.int/publications/i/item/9789241563536" },
+    { value: "שעה+", label: "על הרצפה — סף שבו מומלץ פינוי לבית חולים; לא סף נזק אחיד", src: "Nursing Older People · סקירת ספרות, 2025", url: "https://doi.org/10.7748/nop.2025.e1505" },
+    { value: "8 ימים", label: "משך אשפוז ממוצע במחקר יחיד בבני 80+ לאחר נפילה ושכיבה ממושכת, ללא טראומה", src: "BGS · סאות׳המפטון, נתוני 2021–2022", url: "https://www.bgs.org.uk/older-patients-presenting-with-a-fall-and-long-lie-is-there-an-opportunity-to-reduce-unnecessary" },
   ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
-      <img src={sceneNight} alt="מסדרון חשוך בלילה" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-20" />
-      <div className="fade-start absolute inset-0" />
       <div className="absolute inset-x-[110px] top-[160px] z-10">
         <div className="rise" style={{ ["--d" as string]: 0 }}>
           <Kicker>הבעיה האמיתית</Kicker>
@@ -193,36 +190,52 @@ export function AftermathSlide() {
           אחרי נפילה, לא תמיד אפשר לבקש עזרה — והזמן על הרצפה מתארך.
         </p>
       </div>
-      <div className="absolute start-[110px] top-[370px] z-10 w-[1040px]">
-        <p className="slide-kicker mb-6 text-muted-foreground">למה קריאה ידנית לא תמיד מספיקה</p>
-        <ul className="space-y-5">
+      <div className="absolute start-[110px] top-[350px] z-10 w-[1040px]">
+        <p className="slide-kicker mb-6 text-foreground/90">למה הפתרונות הידניים עלולים להיכשל</p>
+        <ul className="space-y-4">
           {reasons.map((r, i) => (
-            <li key={r.text} className="surface-card rise flex min-h-[126px] items-center gap-6 rounded-3xl px-7 py-6" style={{ ["--d" as string]: 3 + i }}>
+            <li key={r.text} className="rise flex min-h-[126px] items-center gap-6 rounded-3xl border border-border bg-card px-7 py-5" style={{ ["--d" as string]: 3 + i }}>
               <span className="surface-signal flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full text-signal">
                 {r.icon}
               </span>
               <div>
                 <h3 className="slide-card-title">{r.title}</h3>
-                <p className="slide-body mt-3 text-foreground/85">{r.text}</p>
+                <p className="slide-body mt-3 text-foreground">{r.text}</p>
               </div>
             </li>
           ))}
         </ul>
-        <div className="rise mt-7 rounded-3xl border border-signal/50 bg-ink-deep px-8 py-6" style={{ ["--d" as string]: 6 }}>
-          <p className="slide-body-lg font-medium">צריך עזרה שמגיעה <span className="font-bold text-signal">גם בלי ללחוץ.</span></p>
+        <div className="rise mt-6" style={{ ["--d" as string]: 6 }}>
+          <p className="slide-kicker mb-4 text-signal">המחיר של חוסר מעש</p>
+          <div className="grid grid-cols-3 gap-5">
+            {[
+              { title: "המשפחה", text: "דאגה מתמשכת וחוסר ודאות" },
+              { title: "האדם המבוגר", text: "סיכון לפגיעה בתפקוד ובעצמאות" },
+              { title: "מערכת הבריאות", text: "עומס אשפוז, טיפול ושיקום" },
+            ].map((impact) => (
+              <div key={impact.title} className="border-s-2 border-signal/60 ps-4">
+                <h3 className="slide-body font-bold">{impact.title}</h3>
+                <p className="slide-body mt-2 text-foreground/90">{impact.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="absolute end-[110px] top-[370px] z-10 w-[560px]">
-        <p className="slide-kicker mb-6 text-muted-foreground">היקף הבעיה והשלכותיה</p>
-        <div className="flex flex-col gap-5">
+      <div className="absolute end-[110px] top-[350px] z-10 w-[560px]">
+        <p className="slide-kicker mb-6 text-foreground/90">היקף הבעיה והשלכותיה</p>
+        <div className="flex flex-col gap-4">
         {stats.map((s, i) => (
-          <div key={s.value} className="surface-card rise rounded-3xl px-8 py-3" style={{ ["--d" as string]: 3 + i, ["--slide-stat-md" as string]: "60px" }}>
+          <div key={s.value} className="rise rounded-3xl border border-border bg-card px-7 py-4" style={{ ["--d" as string]: 3 + i, ["--slide-stat-md" as string]: "60px", ["--slide-caption" as string]: "28px" }}>
             <p className="slide-stat-md text-signal"><bdi>{s.value}</bdi></p>
             <p className="slide-caption mt-3">{s.label}</p>
-            <p className="slide-footer mt-2 text-muted-foreground">מקור: {s.src}</p>
+            <p className="slide-footer mt-3 text-foreground/90">מקור: <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-safe/60 underline-offset-4">{s.src}</a></p>
           </div>
         ))}
         </div>
+        <p className="slide-footer mt-4 text-foreground/90">מקורות ואוכלוסיות שונים — לא נתונים מאותו מחקר.</p>
+      </div>
+      <div className="rise absolute inset-x-[110px] top-[935px] rounded-3xl border-2 border-signal/60 bg-ink-deep px-8 py-5 text-center" style={{ ["--d" as string]: 7 }}>
+        <p className="slide-body-lg font-medium">הפתרון לא יכול להישען על <span className="font-bold text-signal">יוזמה ידנית של המשתמש.</span></p>
       </div>
     </SlideLayout>
   );
