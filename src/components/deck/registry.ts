@@ -7,7 +7,7 @@ import {
 } from "./slides-business";
 import { VideoSlide } from "./slides-closing";
 import { TeamSlide } from "./slides-team";
-import { CompetitorsSlide, TechSlide } from "./slides-research";
+import { CompetitorsSlide } from "./slides-research";
 
 export type SlideDef = { id: string; title: string; Component: ComponentType };
 
@@ -16,7 +16,6 @@ export const slides: SlideDef[] = [
   { id: "aftermath", title: "הנפילה היא רק ההתחלה", Component: AftermathSlide },
   { id: "reveal", title: "שומר — עזרה על היד", Component: RevealSlide },
   { id: "flow", title: "אין תגובה? האפליקציה קוראת לעזרה", Component: FlowSlide },
-  { id: "tech", title: "שילוב חיישנים — לא רק זיהוי מכה", Component: TechSlide },
   { id: "competitors", title: "הבידול המתוכנן: חיבור לקופות החולים", Component: CompetitorsSlide },
   { id: "health-funds", title: "הערך לקופות החולים", Component: HealthFundsSlide },
   { id: "roadmap", title: "קודם מוכיחים בפיילוט, אחר כך מתרחבים", Component: RoadmapSlide },

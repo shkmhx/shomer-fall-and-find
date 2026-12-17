@@ -13,7 +13,7 @@ import {
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { BrandMark, Kicker, SlideLayout, Source } from "./SlideLayout";
-import watchHero from "@/assets/watch-hero.jpg";
+import appHero from "@/assets/app-hero.jpg";
 import seniorWoman from "@/assets/senior-woman.jpg";
 import sceneBathroom from "@/assets/scene-bathroom.jpg";
 import sceneNight from "@/assets/scene-night.jpg";
@@ -23,11 +23,11 @@ export function CoverSlide() {
   return (
     <SlideLayout chrome={false} bg="none">
       <div className="absolute inset-y-0 end-0 w-[1180px] overflow-hidden">
-        <img src={watchHero} alt="שעון המצוקה החכם שומר" className="reveal-zoom h-full w-full object-cover" />
+        <img src={appHero} alt="אפליקציית המצוקה שומר בטלפון, עם לחצן SOS ומפת מיקום" className="reveal-zoom h-full w-full object-cover" />
         <div className="fade-start absolute inset-0" />
-        <span className="pulse-ring left-[640px] top-[300px] h-[130px] w-[130px]" />
-        <span className="pulse-ring delay-1 left-[640px] top-[300px] h-[130px] w-[130px]" />
-        <span className="pulse-ring delay-2 left-[640px] top-[300px] h-[130px] w-[130px]" />
+        <span className="pulse-ring left-[281px] top-[346px] h-[130px] w-[130px]" />
+        <span className="pulse-ring delay-1 left-[281px] top-[346px] h-[130px] w-[130px]" />
+        <span className="pulse-ring delay-2 left-[281px] top-[346px] h-[130px] w-[130px]" />
       </div>
 
       <div className="absolute inset-y-0 start-[120px] z-10 flex w-[880px] flex-col justify-center">
