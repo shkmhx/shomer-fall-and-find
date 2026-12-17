@@ -2,18 +2,17 @@ import {
   Activity,
   BatteryFull,
   BellRing,
-  Droplets,
+  Headset,
   HeartHandshake,
+  MapPin,
   PhoneCall,
   Radio,
   Siren,
   Vibrate,
-  Volume2,
   Watch,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Kicker, SlideLayout } from "./SlideLayout";
-import watchHero from "@/assets/watch-hero.jpg";
 import wristWater from "@/assets/wrist-water.jpg";
 
 type CalloutDef = { icon: ReactNode; title: string; text: string; problem?: string };
@@ -33,33 +32,86 @@ function Callout({ c, i }: { c: CalloutDef; i: number }) {
 }
 
 
+/* App screen mock-up shown in the middle of the reveal slide */
+function AppPhone() {
+  return (
+    <div className="reveal-zoom flex h-[560px] w-[300px] shrink-0 flex-col rounded-[52px] border-[6px] border-border bg-ink-deep p-4 shadow-2xl">
+      <div className="mx-auto h-[10px] w-[90px] rounded-full bg-border" />
+      <div className="mt-5 flex items-center justify-between px-2">
+        <span className="font-display text-[30px] font-bold leading-none">שומר</span>
+        <span className="surface-safe flex items-center gap-2 rounded-full px-4 py-2 text-[18px] font-semibold text-safe">
+          <span className="h-2.5 w-2.5 rounded-full bg-safe" />
+          פעילה
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center">
+        <span className="glow-signal bg-signal-gradient flex h-[190px] w-[190px] items-center justify-center rounded-full text-[60px] font-bold text-primary-foreground">
+          SOS
+        </span>
+        <p className="mt-5 text-[20px] text-muted-foreground">לחיצה אחת לקריאת עזרה</p>
+      </div>
+      <div className="flex flex-col gap-3">
+        <div className="surface-card flex items-center gap-3 rounded-2xl px-4 py-3 text-[19px]">
+          <Activity size={24} className="shrink-0 text-safe" />
+          זיהוי נפילה פועל
+        </div>
+        <div className="surface-card flex items-center gap-3 rounded-2xl px-4 py-3 text-[19px]">
+          <MapPin size={24} className="shrink-0 text-safe" />
+          המיקום משותף עם המשפחה
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* The same app on the wrist */
+function AppWatch() {
+  return (
+    <div className="reveal-zoom flex shrink-0 flex-col items-center">
+      <div className="h-[70px] w-[120px] rounded-t-[26px] bg-border" />
+      <div className="flex h-[230px] w-[200px] flex-col items-center justify-center rounded-[52px] border-[6px] border-border bg-ink-deep shadow-2xl">
+        <span className="glow-signal bg-signal-gradient flex h-[110px] w-[110px] items-center justify-center rounded-full text-[36px] font-bold text-primary-foreground">
+          SOS
+        </span>
+        <span className="mt-4 flex items-center gap-2 text-[18px] font-semibold text-safe">
+          <span className="h-2.5 w-2.5 rounded-full bg-safe" />
+          שומר פעילה
+        </span>
+      </div>
+      <div className="h-[70px] w-[120px] rounded-b-[26px] bg-border" />
+      <p className="slide-footer mt-4 text-muted-foreground">גם בשעון החכם</p>
+    </div>
+  );
+}
+
 /* 06 — Product reveal */
 export function RevealSlide() {
   const left: CalloutDef[] = [
-    { icon: <Radio size={32} />, title: "eSIM עצמאי", text: "ללא תלות בטלפון נייד", problem: "הטלפון נשאר על הטעינה" },
-    { icon: <Droplets size={32} />, title: "IP68 / 5ATM", text: "נשאר על היד גם במקלחת", problem: "הלחצן מוסר לפני המקלחת" },
-    { icon: <BatteryFull size={32} />, title: "סוללה לשבועות", text: "לא מורידים לטעינה בלילה", problem: "מורידים בשינה" },
+    { icon: <BellRing size={32} />, title: "התראה למשפחה", text: "הודעה מיידית לבני המשפחה" },
+    { icon: <MapPin size={32} />, title: "מיקום חי", text: "רואים מיד איפה קרה האירוע" },
+    { icon: <Headset size={32} />, title: "מוקד 24/7", text: "מענה אנושי בכל שעה" },
   ];
   const right: CalloutDef[] = [
-    { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קורא לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
+    { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קוראת לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
     { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
-    { icon: <Volume2 size={32} />, title: "רמקול ומיקרופון", text: "שיחה קולית דו-כיוונית" },
+    { icon: <PhoneCall size={32} />, title: "שיחה קולית", text: "דו-כיוונית עם המוקד או המשפחה" },
   ];
   return (
     <SlideLayout section="פרק 02 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
         <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
-          <Kicker>הפתרון שלנו</Kicker>
+          <Kicker>האפליקציה שלנו</Kicker>
         </div>
         <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
           שומר — <span className="text-signal-gradient">עזרה על היד.</span>
         </h2>
         <p className="slide-body-lg rise mx-auto mt-5 max-w-[1500px] text-foreground/75" style={{ ["--d" as string]: 2 }}>
-          זיהוי נפילה וקריאה אוטומטית באפליקציה קלת משקל — בלי תלות בטלפון נייד.
+          אפליקציה אחת, בטלפון ובשעון החכם — מזהה נפילה, קוראת לעזרה ומעדכנת את המשפחה.
         </p>
       </div>
-      <div className="absolute left-1/2 top-[440px] h-[560px] w-[750px] -translate-x-1/2 overflow-hidden rounded-[40px]">
-        <img src={watchHero} alt="שעון שומר" className="reveal-zoom h-full w-full object-cover" />
+      <div className="absolute left-1/2 top-[440px] flex w-[750px] -translate-x-1/2 items-end justify-center gap-10">
+        <AppPhone />
+        <AppWatch />
       </div>
       <div className="absolute start-[110px] top-[450px] flex w-[470px] flex-col gap-5">
         {right.map((c, i) => (
