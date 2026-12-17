@@ -43,13 +43,6 @@ export function CoverSlide() {
         <p className="slide-subtitle rise mt-8 text-foreground/90" style={{ ["--d" as string]: 3 }}>
           "הביטחון שלהם , השקט שלכם"
         </p>
-        <div className="rise mt-14 flex gap-4" style={{ ["--d" as string]: 4 }}>
-          {["IP68 / 5ATM", "eSIM עצמאי", "סוללה לשבועות", "זיהוי נפילה אוטומטי"].map((t) => (
-            <span key={t} className="slide-badge surface-card rounded-full px-6 py-3 font-medium">
-              {t}
-            </span>
-          ))}
-        </div>
       </div>
       <p className="slide-footer absolute bottom-[56px] start-[120px] z-10 text-muted-foreground">
         ענוד ושכח — קריאת מצוקה שאינה תלויה ביכולת ללחוץ.
