@@ -5,6 +5,7 @@ import { HealthFundsSlide } from "./slides-business";
 import { VideoSlide } from "./slides-closing";
 import { TeamSlide } from "./slides-team";
 import { WatchMeSlide } from "./slides-research";
+import { SurveySlide } from "./slides-survey";
 
 export type SlideDef = { id: string; title: string; Component: ComponentType };
 
@@ -13,6 +14,7 @@ export const slides: SlideDef[] = [
   { id: "aftermath", title: "הנפילה היא רק ההתחלה", Component: AftermathSlide },
   { id: "reveal", title: "שומר — עזרה על היד", Component: RevealSlide },
   { id: "flow", title: "אין תגובה? האפליקציה קוראת לעזרה", Component: FlowSlide },
+  { id: "survey", title: "תוצאות הסקר מחזקות את הצורך", Component: SurveySlide },
   { id: "watch-me", title: "Watch-Me מחייג למשפחה — שומר מוסיפה מוקד", Component: WatchMeSlide },
   { id: "health-funds", title: "הערך לקופות החולים", Component: HealthFundsSlide },
   { id: "video", title: "שומר — לא נשארים לבד ברגע האמת", Component: VideoSlide },
