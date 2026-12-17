@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { AftermathSlide, CoverSlide } from "./slides-problem";
 import { FlowSlide, RevealSlide } from "./slides-product";
 import {
-  AskSlide,
   HealthFundsSlide,
   RoadmapSlide,
 } from "./slides-business";
@@ -21,7 +20,6 @@ export const slides: SlideDef[] = [
   { id: "competitors", title: "הבידול המתוכנן: חיבור לקופות החולים", Component: CompetitorsSlide },
   { id: "health-funds", title: "הערך לקופות החולים", Component: HealthFundsSlide },
   { id: "roadmap", title: "קודם מוכיחים בפיילוט, אחר כך מתרחבים", Component: RoadmapSlide },
-  { id: "ask", title: "ההשקעה הבאה: מוצר ופיילוט", Component: AskSlide },
   { id: "video", title: "שומר — לא נשארים לבד ברגע האמת", Component: VideoSlide },
   { id: "team", title: "ארבעה אנשים, ארבעה תפקידים — רעיון אחד", Component: TeamSlide },
 ];
