@@ -79,7 +79,7 @@ export function CustomersSlide() {
 /* 10 — Revenue model */
 export function RevenueSlide() {
   const streams = [
-    { n: "01", title: "מכירת חומרה", kind: "חד-פעמית", text: "השעון עצמו — נרכש על ידי המשפחה או הגוף המממן.", price: "מחיר ליחידה —₪490" },
+    { n: "01", title: "מכירת חומרה", kind: "חד-פעמית", text: "האפליקציה עצמה — נרכשת על ידי המשפחה או הגוף המממן.", price: "מחיר ליחידה —₪490" },
     { n: "02", title: "מנוי חודשי", kind: "הכנסה חוזרת", text: "חיבור eSIM, אפליקציית ניטור ומוקד חירום 24/7.", price: "לחודש - ₪129" },
     { n: "03", title: "חוזים מוסדיים", kind: "B2B2C", text: "מסלול מוצע למימון דרך קופות חולים וגופי בריאות.", price: "מחיר למבוטח — ₪75" },
   ];
@@ -91,7 +91,7 @@ export function RevenueSlide() {
           <Kicker>המודל העסקי</Kicker>
         </div>
         <h2 className="slide-title rise mt-6" style={{ ["--d" as string]: 1 }}>
-          מכירת שעון + <span className="text-signal-gradient">הכנסה חודשית חוזרת.</span>
+          מכירת אפליקציה + <span className="text-signal-gradient">הכנסה חודשית חוזרת.</span>
         </h2>
         <div className="mt-14 grid grid-cols-3 gap-8">
           {streams.map((s, i) => (

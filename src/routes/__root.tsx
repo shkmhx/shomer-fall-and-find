@@ -78,8 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "שומר — שעון מצוקה חכם" },
-      { name: "description", content: "שומר: שעון מצוקה חכם לאנשים מבוגרים — מצגת למשקיעים." },
+      { title: "שומר — אפליקציית מצוקה חכמה" },
+      { name: "description", content: "שומר: אפליקציית מצוקה חכמה לאנשים מבוגרים — מצגת למשקיעים." },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

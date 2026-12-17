@@ -41,7 +41,7 @@ export function CoverSlide() {
           שומר<span className="text-signal">.</span>
         </h1>
         <p className="slide-subtitle rise mt-8 text-foreground/90" style={{ ["--d" as string]: 3 }}>
-          שעון מצוקה חכם לאנשים מבוגרים
+          אפליקציית מצוקה חכמה לאנשים מבוגרים
           <br />
           שמזהה נפילה ומזעיק עזרה —
           <br />
