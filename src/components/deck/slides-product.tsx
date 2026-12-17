@@ -7,7 +7,6 @@ import {
   MapPin,
   PhoneCall,
   Radio,
-  Siren,
   Vibrate,
   Watch,
 } from "lucide-react";
@@ -93,7 +92,6 @@ export function RevealSlide() {
   ];
   const right: CalloutDef[] = [
     { icon: <Activity size={32} />, title: "זיהוי נפילה", text: "קוראת לעזרה אוטומטית", problem: "חוסר הכרה — אין מי שילחץ" },
-    { icon: <Siren size={32} />, title: "לחצן SOS", text: "קריאה ידנית בלחיצה אחת" },
     { icon: <PhoneCall size={32} />, title: "שיחה קולית", text: "דו-כיוונית עם המוקד או המשפחה" },
   ];
   return (
