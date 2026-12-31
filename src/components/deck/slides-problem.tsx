@@ -174,7 +174,7 @@ export function AftermathSlide() {
           הנפילה היא רק <span className="text-signal-gradient">ההתחלה.</span>
         </h2>
         <p className="slide-body-lg rise mt-8 text-foreground/80" style={{ ["--d" as string]: 2 }}>
-          מה שקובע הוא מה שקורה בדקות — ובשעות — שאחריה.
+          מה שקובע הוא מה שקורה בדקות ובשעות שאחריה.
         </p>
         <div
           className="rise mt-10 inline-flex items-center rounded-2xl border-2 border-signal/60 bg-ink-deep px-9 py-6"
