@@ -14,3 +14,5 @@
 - Slide typography uses the `.slide-*` classes and colors use tokens in `src/styles.css`. Why: one token edit restyles every slide.
 - Never define components inside a slide component's render. Why: re-renders remount them and restart entry animations.
 - Videos are referenced via `.asset.json` pointers, never committed MP4s. Why: large binaries block commits.
+
+- Account sessions use one AuthProvider at the root; presentation routes remain public. Why: account controls stay consistent without restricting the existing deck.

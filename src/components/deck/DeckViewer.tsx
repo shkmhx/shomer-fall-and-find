@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, LayoutGrid, Printer, Shrink, X } from "lucide-react";
+import { AccountControl } from "@/components/auth/AccountControl";
 import { cn } from "@/lib/utils";
 import { ScaledSlide } from "./ScaledSlide";
 import { SlideMetaContext } from "./SlideLayout";
@@ -108,6 +109,8 @@ export function DeckViewer({ index: rawIndex, onChange }: { index: number; onCha
       <div className={cn("absolute inset-0", !isFs && "p-4 pb-24 md:p-8 md:pb-28")}>
         <ScaledSlide>{slideNode}</ScaledSlide>
       </div>
+
+      {!isFs && <AccountControl />}
 
       {/* progress */}
       <div className="absolute inset-x-0 top-0 h-[3px] bg-muted">
