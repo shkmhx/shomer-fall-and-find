@@ -162,11 +162,6 @@ export function AftermathSlide() {
     { icon: <BellOff size={36} />, text: "לחצן המצוקה הוסר לפני המקלחת, בשינה — או פשוט כי הוא לא נוח." },
     { icon: <UserX size={36} />, text: "חוסר הכרה או הלם — ואין יכולת להפעיל קריאה ידנית." },
   ];
-  const stats = [
-    { value: "28–35%", label: "מבני 65+ נופלים בכל שנה", src: "WHO" },
-    { value: "שעה+", label: "שכיבה על הרצפה — סף זמן קריטי המשפיע על חומרת הפגיעה והצורך באשפוז", src: "Nursing Older People, 2025" },
-    { value: "8 ימים", label: "משך אשפוז ממוצע לבני 80+ לאחר נפילה ושכיבה ממושכת", src: "British Geriatrics Society" },
-  ];
   return (
     <SlideLayout section="פרק 01 · הבעיה" bg="none">
       <img src={sceneNight} alt="מסדרון חשוך בלילה" className="reveal-zoom absolute inset-0 h-full w-full object-cover opacity-45" />
@@ -181,9 +176,17 @@ export function AftermathSlide() {
         <p className="slide-body-lg rise mt-8 text-foreground/80" style={{ ["--d" as string]: 2 }}>
           מה שקובע הוא מה שקורה בדקות — ובשעות — שאחריה.
         </p>
+        <div
+          className="rise mt-10 inline-flex items-center rounded-2xl border-2 border-signal/60 bg-ink-deep px-9 py-6"
+          style={{ ["--d" as string]: 3 }}
+        >
+          <p className="slide-body-lg font-display font-bold text-signal">
+            אנשים מבוגרים שחיים לבד לא מקבלים עזרה מיידית.
+          </p>
+        </div>
         <ul className="mt-12 space-y-6">
           {reasons.map((r, i) => (
-            <li key={r.text} className="rise flex items-center gap-6" style={{ ["--d" as string]: 3 + i }}>
+            <li key={r.text} className="rise flex items-center gap-6" style={{ ["--d" as string]: 4 + i }}>
               <span className="surface-signal flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full text-signal">
                 {r.icon}
               </span>
@@ -191,15 +194,6 @@ export function AftermathSlide() {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="absolute end-[110px] top-[200px] z-10 flex w-[560px] flex-col gap-6">
-        {stats.map((s, i) => (
-          <div key={s.value} className="surface-card rise rounded-3xl px-9 py-7" style={{ ["--d" as string]: 4 + i }}>
-            <p className="slide-stat-md text-signal">{s.value}</p>
-            <p className="slide-caption mt-3">{s.label}</p>
-            <p className="slide-footer mt-2 text-muted-foreground">מקור: {s.src}</p>
-          </div>
-        ))}
       </div>
     </SlideLayout>
   );
