@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { slides } from "@/components/deck/registry";
 
 describe("Investor presentation sequence", () => {
-  it("keeps 9 slides (with the survey) after removing the business model, market, ask, tech and roadmap slides", () => {
-    expect(slides).toHaveLength(9);
+  it("keeps 10 slides after adding evidence and moving the app slide to the end", () => {
+    expect(slides).toHaveLength(10);
   });
 
   it("removes the business-model slide from the presentation", () => {
@@ -33,8 +33,10 @@ describe("Investor presentation sequence", () => {
     expect(slides.some((slide) => slide.id === "roadmap")).toBe(false);
   });
 
-  it("starts with the product cover and ends with the team", () => {
+  it("starts with the product cover and moves the existing app slide to the end", () => {
     expect(slides[0]?.id).toBe("cover");
-    expect(slides.at(-1)?.id).toBe("team");
+    expect(slides[2]?.id).toBe("evidence");
+    expect(slides.at(-2)?.id).toBe("team");
+    expect(slides.at(-1)?.id).toBe("reveal");
   });
 });
