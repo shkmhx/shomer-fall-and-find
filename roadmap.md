@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Remove “האפליקציה שלנו” from slide 4 and verify the preview
+- [ ] Export all 10 slides in their current order to a checked PowerPoint file
+
 - [x] New survey-results slide after slide 4
 
 - [x] Add account sign-up, sign-in, social options, and password recovery

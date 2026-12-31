@@ -99,9 +99,6 @@ export function RevealSlide() {
   return (
     <SlideLayout section="פרק 02 · הפתרון" bg="none">
       <div className="absolute inset-x-0 top-[150px] text-center">
-        <div className="rise flex justify-center" style={{ ["--d" as string]: 0 }}>
-          <Kicker>האפליקציה שלנו</Kicker>
-        </div>
         <h2 className="slide-title-lg rise mt-6" style={{ ["--d" as string]: 1 }}>
           שומר — <span className="text-signal-gradient">עזרה על היד.</span>
         </h2>
